@@ -5,10 +5,21 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-11-30",
+    "updated": "2026-12-01",
     "notice": "곧 첫 번째 꿀템이 올라옵니다 🍯",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "items": []
+  "items": [
+    {
+      "no": 1,
+      "name": "코멧 고양이 쇼파 스크래쳐 (타원형, 2개)",
+      "point": "11,030원 · 리뷰 2.7만+ · 로켓새벽배송",
+      "url": "https://link.coupang.com/a/i65jbwFiCq",
+      "price": 11030,
+      "rocket": true,
+      "category": "반려동물",
+      "hidden": false
+    }
+  ]
 }
