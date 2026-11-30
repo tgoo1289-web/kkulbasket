@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFB020">
+<title>꿀바구니 · 영상에 나온 번호로 바로 찾기</title>
+<meta name="description" content="꿀바구니 영상에 나온 #번호로 상품을 바로 찾는 페이지입니다. 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<meta property="og:title" content="꿀바구니 · 영상에 나온 번호로 바로 찾기">
+<meta property="og:description" content="영상에 나온 #번호로 바로 찾으세요!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tgoo1289-web.github.io/kkulbasket/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍯</text></svg>">
+<style>
+  :root{
+    --honey:#FFB020;
+    --honey-deep:#F08A00;
+    --honey-soft:#FFF3D6;
+    --cream:#FFFBF3;
+    --ink:#241C12;
+    --ink-soft:#6B5D4B;
+    --line:#F0E2C6;
+    --card:#FFFFFF;
+    --radius:16px;
+    --shadow:0 2px 10px rgba(120,90,30,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* 고정 상단: 대가성 문구 + 검색 */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,251,243,.94);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .disclosure{
+    background:#2B2216;
+    color:#FFE7B0;
+    font-size:11px;
+    line-height:1.35;
+    letter-spacing:-.1px;
+    padding:7px 14px;
+    text-align:center;
+  }
+  .searchbar{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 16px 10px;
+    max-width:720px;margin:0 auto;
+  }
+  .mini-brand{
+    display:flex;align-items:center;gap:5px;
+    font-weight:800;font-size:15px;letter-spacing:-.3px;
+    white-space:nowrap;color:var(--ink);
+  }
+  .mini-brand span{font-size:17px;line-height:1}
+  .field{position:relative;flex:1;min-width:0}
+  .field input{
+    width:100%;
+    height:42px;
+    padding:0 38px 0 38px;
+    font-size:15px;
+    color:var(--ink);
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    outline:none;
+    -webkit-appearance:none;appearance:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .field input::placeholder{color:#A99880}
+  .field input:focus{border-color:var(--honey);box-shadow:0 0 0 3px rgba(255,176,32,.22)}
+  .field .icon{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    font-size:15px;opacity:.5;pointer-events:none;
+  }
+  .field .clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border:0;border-radius:50%;
+    background:#EDE3CF;color:#6B5D4B;font-size:13px;line-height:1;
+    cursor:pointer;display:none;
+  }
+  .field .clear.on{display:block}
+
+  /* 히어로 */
+  .hero{text-align:center;padding:26px 16px 4px}
+  .hero .logo{
+    font-size:44px;line-height:1;
+    display:inline-block;
+    filter:drop-shadow(0 4px 8px rgba(240,138,0,.25));
+  }
+  .hero h1{
+    margin:8px 0 6px;
+    font-size:27px;letter-spacing:-.8px;font-weight:900;
+  }
+  .hero p{
+    margin:0;color:var(--ink-soft);font-size:14px;letter-spacing:-.2px;
+  }
+  .hero .hint{
+    display:inline-block;margin-top:12px;
+    background:var(--honey-soft);color:#8A5A00;
+    font-size:12px;font-weight:700;
+    padding:6px 12px;border-radius:999px;
+  }
+
+  /* 목록 */
+  main{padding:18px 0 8px}
+  .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0 16px 10px;max-width:720px;margin:0 auto;
+    font-size:12.5px;color:var(--ink-soft);
+  }
+  .cards{
+    list-style:none;margin:0;padding:0 16px;
+    max-width:720px;margin:0 auto;
+    display:grid;gap:12px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:14px 14px 12px;
+    display:flex;flex-direction:column;gap:6px;
+    scroll-margin-top:130px;
+  }
+  .card:target{border-color:var(--honey);box-shadow:0 0 0 3px rgba(255,176,32,.2)}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .num{
+    display:inline-flex;align-items:center;
+    background:linear-gradient(180deg,#FFC244,#F39200);
+    color:#fff;font-weight:900;font-size:13px;
+    letter-spacing:.2px;
+    padding:4px 10px;border-radius:999px;
+    box-shadow:0 2px 6px rgba(240,138,0,.28);
+  }
+  .cat{
+    font-size:11.5px;color:#8A7458;background:#F7F1E4;
+    padding:3px 8px;border-radius:6px;font-weight:700;
+  }
+  .name{
+    margin:2px 0 0;font-size:16.5px;line-height:1.38;
+    letter-spacing:-.4px;font-weight:800;
+  }
+  .point{
+    margin:0;font-size:13.5px;line-height:1.5;
+    color:var(--ink-soft);letter-spacing:-.2px;
+  }
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:4px;
+  }
+  .price{font-size:14px;font-weight:800;color:var(--ink)}
+  .price .rocket{
+    font-size:11px;font-weight:700;color:#1E7BE0;
+    background:#EAF3FF;padding:2px 6px;border-radius:5px;margin-left:6px;
+    vertical-align:1px;
+  }
+  .buy{
+    display:inline-flex;align-items:center;gap:4px;
+    margin-left:auto;
+    background:var(--honey);color:#3A2600;
+    font-size:13.5px;font-weight:900;letter-spacing:-.2px;
+    text-decoration:none;
+    padding:10px 15px;border-radius:11px;
+    box-shadow:0 2px 6px rgba(240,138,0,.22);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .buy:active{transform:scale(.97);box-shadow:0 1px 3px rgba(240,138,0,.2)}
+
+  /* 빈 상태 */
+  .empty{
+    max-width:720px;margin:8px auto 0;padding:34px 24px 40px;
+    text-align:center;
+  }
+  .empty .jar{font-size:52px;line-height:1;display:block;margin-bottom:12px}
+  .empty h2{
+    margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.4px;
+  }
+  .empty p{margin:0;color:var(--ink-soft);font-size:13.5px;line-height:1.6}
+
+  footer{
+    margin-top:26px;padding:22px 16px calc(30px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    color:#8C7C66;font-size:12px;line-height:1.7;text-align:center;
+  }
+  footer .fdis{
+    display:block;max-width:560px;margin:0 auto 10px;
+    color:#7A6A54;
+  }
+  footer a{font-weight:700;color:#6B5220;text-decoration:none;border-bottom:1px solid #E0CFAE}
+
+  @media (min-width:560px){
+    .hero{padding-top:34px}
+    .hero h1{font-size:31px}
+    .cards{grid-template-columns:1fr 1fr}
+    .disclosure{font-size:11.5px}
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --cream:#171310;--card:#211B14;--ink:#F6EEE1;--ink-soft:#B7A791;
+      --line:#33291D;--honey-soft:#3A2C10;
+    }
+    .topbar{background:rgba(23,19,16,.94)}
+    .field input{background:#211B14;color:var(--ink)}
+    .field input::placeholder{color:#8B7B66}
+    .cat{background:#2B2318;color:#C2AE90}
+    .field .clear{background:#33291D;color:#C9B79B}
+    .buy{color:#241C12}
+    .hero .hint{color:#FFD27A}
+    .price .rocket{background:#12283F;color:#7FBBFF}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  <div class="searchbar">
+    <div class="mini-brand" aria-hidden="true"><span>🍯</span>꿀바구니</div>
+    <div class="field">
+      <span class="icon" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+             placeholder="번호·상품명 검색 (예: 7, 물그릇)"
+             aria-label="번호 또는 상품명으로 상품 검색">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <span class="logo" aria-hidden="true">🍯</span>
+  <h1>꿀바구니</h1>
+  <p>영상에 나온 #번호로 바로 찾으세요!</p>
+  <span class="hint">영상 마지막 화면의 #번호와 같은 번호예요</span>
+</header>
+
+<main>
+  <div class="meta">
+    <span id="count" aria-live="polite">불러오는 중…</span>
+    <span id="updated"></span>
+  </div>
+  <ul class="cards" id="cards"></ul>
+  <section class="empty" id="empty" hidden>
+    <span class="jar" aria-hidden="true">🍯</span>
+    <h2 id="emptyTitle">곧 첫 번째 꿀템이 올라옵니다 🍯</h2>
+    <p id="emptySub">영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요.</p>
+  </section>
+</main>
+
+<footer>
+  <span class="fdis">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>상품 가격·재고·배송 조건은 쿠팡 판매 페이지 기준입니다.</span>
+  <div>유튜브 <a href="https://www.youtube.com/@kkulbasket" target="_blank" rel="noopener noreferrer">@kkulbasket</a> · 꿀바구니</div>
+</footer>
+
+<script>
+(function () {
+  var state = { items: [], query: "", page: {} };
+  var $q = document.getElementById("q");
+  var $clear = document.getElementById("clear");
+  var $cards = document.getElementById("cards");
+  var $empty = document.getElementById("empty");
+  var $emptyTitle = document.getElementById("emptyTitle");
+  var $emptySub = document.getElementById("emptySub");
+  var $count = document.getElementById("count");
+  var $updated = document.getElementById("updated");
+
+  function won(n) {
+    if (n === null || n === undefined || n === "") return "";
+    var num = Number(n);
+    if (!isFinite(num)) return String(n);
+    return num.toLocaleString("ko-KR") + "원";
+  }
+
+  function normalize(s) {
+    return String(s == null ? "" : s).toLowerCase().replace(/[\s#]/g, "");
+  }
+
+  function matches(item, q) {
+    if (!q) return true;
+    var no = String(item.no == null ? "" : item.no);
+    var noPadded = no.length === 1 ? "0" + no : no;
+    return (
+      normalize(no) === q ||
+      normalize(noPadded) === q ||
+      normalize(no).indexOf(q) === 0 ||
+      normalize(item.name).indexOf(q) !== -1 ||
+      normalize(item.point).indexOf(q) !== -1 ||
+      normalize(item.category).indexOf(q) !== -1
+    );
+  }
+
+  function cardEl(item) {
+    var li = document.createElement("li");
+    li.className = "card";
+    var noLabel = "#" + (String(item.no).length === 1 ? "0" + item.no : item.no);
+    li.id = "p" + noLabel.slice(1);
+
+    var top = document.createElement("div");
+    top.className = "card-top";
+    var badge = document.createElement("span");
+    badge.className = "num";
+    badge.textContent = noLabel;
+    top.appendChild(badge);
+    if (item.category) {
+      var cat = document.createElement("span");
+      cat.className = "cat";
+      cat.textContent = item.category;
+      top.appendChild(cat);
+    }
+
+    var name = document.createElement("h2");
+    name.className = "name";
+    name.textContent = item.name || "";
+
+    li.appendChild(top);
+    li.appendChild(name);
+
+    if (item.point) {
+      var point = document.createElement("p");
+      point.className = "point";
+      point.textContent = item.point;
+      li.appendChild(point);
+    }
+
+    var foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    var price = document.createElement("span");
+    price.className = "price";
+    var priceText = won(item.price);
+    if (priceText) price.appendChild(document.createTextNode(priceText));
+    if (item.rocket) {
+      var rocket = document.createElement("span");
+      rocket.className = "rocket";
+      rocket.textContent = "로켓배송";
+      price.appendChild(rocket);
+    }
+    if (priceText || item.rocket) foot.appendChild(price);
+
+    var a = document.createElement("a");
+    a.className = "buy";
+    a.href = item.url || "#";
+    a.target = "_blank";
+    a.rel = "sponsored noopener noreferrer";
+    a.textContent = "쿠팡에서 보기 →";
+    if (!item.url) {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.style.opacity = ".45";
+      a.style.pointerEvents = "none";
+    }
+    foot.appendChild(a);
+    li.appendChild(foot);
+    return li;
+  }
+
+  function render() {
+    var q = normalize(state.query);
+    $clear.classList.toggle("on", state.query.length > 0);
+
+    var items = state.items
+      .filter(function (it) { return !it.hidden; })
+      .slice()
+      .sort(function (a, b) { return Number(a.no) - Number(b.no); });
+
+    if (!items.length) {
+      $cards.innerHTML = "";
+      $empty.hidden = false;
+      $emptyTitle.textContent = state.page.notice || "곧 첫 번째 꿀템이 올라옵니다 🍯";
+      $emptySub.textContent = state.page.noticeSub || "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요.";
+      $count.textContent = "전체 0개";
+      return;
+    }
+
+    var filtered = items.filter(function (it) { return matches(it, q); });
+
+    if (!filtered.length) {
+      $cards.innerHTML = "";
+      $empty.hidden = false;
+      $emptyTitle.textContent = "해당 번호의 상품이 아직 없어요";
+      $emptySub.textContent = "번호를 다시 확인하거나 상품명 일부로 검색해 보세요.";
+      $count.textContent = "검색 결과 0개";
+      return;
+    }
+
+    $empty.hidden = true;
+    var frag = document.createDocumentFragment();
+    filtered.forEach(function (it) { frag.appendChild(cardEl(it)); });
+    $cards.innerHTML = "";
+    $cards.appendChild(frag);
+    $count.textContent = q
+      ? "검색 결과 " + filtered.length + "개"
+      : "전체 " + filtered.length + "개";
+  }
+
+  function fail(msg) {
+    $cards.innerHTML = "";
+    $empty.hidden = false;
+    $emptyTitle.textContent = msg;
+    $emptySub.textContent = "잠시 후 새로고침해 주세요.";
+    $count.textContent = "목록을 불러오지 못했어요";
+  }
+
+  $q.addEventListener("input", function () {
+    state.query = $q.value || "";
+    render();
+  });
+  $q.addEventListener("search", function () {
+    state.query = $q.value || "";
+    render();
+  });
+  $clear.addEventListener("click", function () {
+    $q.value = "";
+    state.query = "";
+    render();
+    $q.focus();
+  });
+
+  fetch("products.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      state.items = Array.isArray(data.items) ? data.items : [];
+      state.page = data.page || {};
+      if (state.page.updated) $updated.textContent = "업데이트 " + state.page.updated;
+      render();
+    })
+    .catch(function () {
+      fail("목록을 불러오는 중 문제가 생겼어요");
+    });
+})();
+</script>
+</body>
+</html>
