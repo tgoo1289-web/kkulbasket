@@ -1,14 +1,9 @@
 {
-  "channel": {
-    "name": "꿀바구니",
-    "handle": "@kkulbasket",
-    "url": "https://www.youtube.com/@kkulbasket"
-  },
-  "page": {
-    "updated": "2026-11-30",
-    "notice": "곧 첫 번째 꿀템이 올라옵니다 🍯",
-    "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
-  },
+  "channel": {"name": "꿀바구니", "handle": "@kkulbasket", "url": "https://www.youtube.com/@kkulbasket"},
+  "page": {"updated": "2026-11-30", "notice": "곧 첫 번째 꿀템이 올라옵니다 🍯", "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."},
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "items": []
+  "items": [
+    {"no": 7, "name": "테스트 반려동물 자동 급수기 2.5L", "point": "하루 한 번만 채우면 끝 · 리뷰에서 '새벽에 물 채우는 일이 없어졌어요'", "url": "https://link.coupang.com/a/test07", "price": 23900, "rocket": true, "category": "반려동물"},
+    {"no": 12, "name": "테스트 실리콘 조리도구 3종", "point": "설거지할 때 안 미끄러워요", "url": "https://link.coupang.com/a/test12", "price": 15900, "category": "홈키친"}
+  ]
 }
