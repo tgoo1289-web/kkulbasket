@@ -64,6 +64,24 @@
   </div>
 
   <div id="loading">LOADING…</div>
+  <div id="errbox" style="position:fixed;left:0;right:0;bottom:0;z-index:99;display:none;background:#3a0d16ee;color:#ffd7e0;font:12px/1.5 ui-monospace,monospace;padding:8px 12px;white-space:pre-wrap;max-height:40%;overflow:auto;"></div>
+  <script>
+    (function () {
+      var box = document.getElementById('errbox');
+      function show(msg) {
+        if (!box) return;
+        box.style.display = 'block';
+        box.textContent = String(msg).slice(0, 900);
+      }
+      window.addEventListener('error', function (e) {
+        show('ERR: ' + (e.message || e.error) + (e.filename ? '\n@ ' + e.filename.split('/').pop() + ':' + e.lineno : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        show('PROMISE: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+      });
+      window.CS_ERR = show;
+    })();
+  </script>
 
   <script src="vendor/phaser.min.js"></script>
   <script src="src/balance.js"></script>
