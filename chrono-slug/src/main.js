@@ -12,7 +12,7 @@ window.addEventListener('load', function () {
     },
     physics: {
       default: 'arcade',
-      arcade: { gravity: { y: 2000 }, debug: false }
+      arcade: { gravity: { y: 2000 }, fixedStep: true, fps: 60, debug: false }
     },
     input: { activePointers: 4 },
     render: { antialias: true, pixelArt: false, roundPixels: false },
