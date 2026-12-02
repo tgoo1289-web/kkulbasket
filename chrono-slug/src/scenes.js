@@ -551,9 +551,12 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.platforms);
   }
 
-  onBulletHitBoss(bullet, boss) {
-    if (!bullet.active || boss.dead) return;
-    if (bullet.hitSet && bullet.hitSet.indexOf(boss) >= 0) return;
+  onBulletHitBoss(a, b) {
+    // Phaser 는 (그룹, 단일 스프라이트) 순서를 뒤집어 콜백한다 → 인자 순서 보정
+    let bullet = a, boss = b;
+    if (!a.hitSet) { bullet = b; boss = a; }
+    if (!bullet || !bullet.hitSet || !bullet.active || !boss || boss.dead) return;
+    if (bullet.hitSet.indexOf(boss) >= 0) return;
     bullet.hitSet.push(boss);
     boss.hit(bullet.dmg * (bullet.crit ? 2.2 : 1), { hx: bullet.x, hy: bullet.y });
     CS.Sfx.hit();
