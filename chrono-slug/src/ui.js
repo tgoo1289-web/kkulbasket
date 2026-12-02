@@ -35,6 +35,12 @@ CS.Controls = class Controls {
     scene.input.on('pointerup', this.onUp, this);
     scene.input.on('pointerupoutside', this.onUp, this);
 
+    if (scene.input.keyboard) {
+      scene.input.keyboard.on('keydown-SPACE', () => { this.ctl.jumpQueued = true; });
+      scene.input.keyboard.on('keydown-X', () => { this.ctl.bombQueued = true; });
+      scene.input.keyboard.on('keydown-SHIFT', () => { this.ctl.bombQueued = true; });
+    }
+
     this.keys = scene.input.keyboard ? scene.input.keyboard.addKeys({
       left: 'LEFT', right: 'RIGHT', up: 'UP', down: 'DOWN',
       a: 'A', d: 'D', w: 'W', s: 'S', space: 'SPACE', x: 'X', shift: 'SHIFT'
@@ -120,12 +126,7 @@ CS.Controls = class Controls {
       if (k.up.isDown || k.w.isDown) y -= 1;
       if (k.down.isDown || k.s.isDown) y += 1;
       if (this.joyId === null) { this.ctl.x = x; this.ctl.y = y; }
-      const j = !!(k.space.isDown || k.up.isDown || k.w.isDown);
-      if (j && !this.prevJump) this.ctl.jumpQueued = true;
-      this.prevJump = j;
-      const b = !!(k.x.isDown || k.shift.isDown);
-      if (b && !this.prevBomb) this.ctl.bombQueued = true;
-      this.prevBomb = b;
+      // 점프·폭탄은 keydown 이벤트로 처리 (짧게 눌러도 확실히)
     }
     const p = this.player || this.scene.player;
     this.setBombCount(p ? p.bombs : 0, p ? p.bombCool <= 0 : true);
