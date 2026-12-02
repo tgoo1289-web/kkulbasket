@@ -229,6 +229,8 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     this.segIndex = 0;
     this.startedAt = 0;
     this.pendingSpawns = 0;
+    this.spawnQueue = null;
+    this.waveHpMul = 1;
     this.boss = null;
     this.lockAt = [];
   }
@@ -292,9 +294,9 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     // 웨이브 정의
     this.segments = [
       { type: 'wave', at: 900, seg: 0, name: 'WAVE 1',
-        spawn: [{ t: 'slime', n: 4 }, { t: 'trooper', n: 3 }] },
+        spawn: [{ t: 'slime', n: 6 }, { t: 'trooper', n: 4 }] },
       { type: 'wave', at: 2500, seg: 1, name: 'WAVE 2',
-        spawn: [{ t: 'drone', n: 3 }, { t: 'shield', n: 2 }, { t: 'trooper', n: 2 }] },
+        spawn: [{ t: 'drone', n: 4 }, { t: 'shield', n: 3 }, { t: 'trooper', n: 3 }] },
       { type: 'boss', at: 3560, kind: 'walker', seg: 2 },
       { type: 'boss', at: 5120, kind: 'iris', seg: 3 }
     ];
@@ -343,8 +345,18 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     // 탄 종류별 갱신
     this.updateBullets(dt);
 
-    // 웨이브 클리어 판정
-    if (this.phase === 'wave' && this.pendingSpawns === 0 && this.enemies.countActive(true) === 0) {
+    // 웨이브 스폰 큐 (동시 필드 6체 이하 유지)
+    if (this.phase === 'wave' && this.spawnQueue && this.spawnQueue.length > 0 &&
+        this.time.now >= this.nextSpawnAt && this.enemies.countActive(true) < 6) {
+      const t = this.spawnQueue.shift();
+      this.pendingSpawns = this.spawnQueue.length;
+      this.spawnMob(t, this.waveHpMul);
+      this.nextSpawnAt = this.time.now + 300;
+    }
+
+    // 웨이브 클리어 판정 (모두 스폰·처치 완료)
+    if (this.phase === 'wave' && this.spawnQueue && this.spawnQueue.length === 0 &&
+        this.enemies.countActive(true) === 0) {
       this.onWaveCleared();
     }
 
@@ -600,14 +612,10 @@ CS.StageScene = class StageScene extends Phaser.Scene {
       const j = Math.floor(Math.random() * (i + 1));
       [queue[i], queue[j]] = [queue[j], queue[i]];
     }
+    this.spawnQueue = queue;
+    this.waveHpMul = hpMul;
     this.pendingSpawns = queue.length;
-    queue.forEach((t, i) => {
-      this.time.delayedCall(180 + i * 220, () => {
-        this.pendingSpawns--;
-        if (this.phase !== 'wave' && this.phase !== 'boss') return;
-        this.spawnMob(t, hpMul);
-      });
-    });
+    this.nextSpawnAt = this.time.now + 250;
   }
 
   spawnMob(type, hpMul) {
@@ -640,6 +648,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     if (this.phase !== 'wave') return;
     this.phase = 'card';
     this.pendingSpawns = 0;
+    this.spawnQueue = [];
     this.hud.setWave('');
     this.hud.banner('WAVE CLEAR', '#8dffc4', 1200);
     this.clearEnemyBullets();
