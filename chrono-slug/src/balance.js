@@ -18,18 +18,18 @@ CS.BAL = {
   HEROES: {
     minho: {
       id: 'minho', name: '강민호', role: '올라운더 · 폭탄',
-      sprite: 'hero_male', portrait: 'portrait_male',
+      sprite: 'hero_male', walk: ['hero_male_walk1', 'hero_male_walk2'], portrait: 'portrait_male',
       hp: 5, speed: 180, fire: 0.155, dmg: 10, jumps: 1, jumpV: 700,
-      hitW: 44, hitH: 84, hitScale: 1,
+      scale: 0.26, hitW: 24, hitH: 46,
       bombR: 168, bombCD: 3.0, bombDmg: 70, bombs: 3,
       flavor: '연사 SMG · 폭탄 범위가 넓고 쿨이 짧다',
       quote: '"야근보다 이게 낫나...?"'
     },
     seoa: {
       id: 'seoa', name: '윤서아', role: '스피드 · 극딜',
-      sprite: 'hero_female', portrait: 'portrait_female',
+      sprite: 'hero_female', walk: ['hero_female_walk1', 'hero_female_walk2'], portrait: 'portrait_female',
       hp: 3, speed: 224, fire: 0.097, dmg: 10, jumps: 2, jumpV: 690,
-      hitW: 42, hitH: 84, hitScale: 1,
+      scale: 0.26, hitW: 22, hitH: 46,
       crit: 0.26, critMul: 2.2,
       bombR: 156, bombCD: 3.0, bombDmg: 60, bombs: 3,
       flavor: '듀얼 피스톨 · 2단 점프 · 치명타',
@@ -37,9 +37,9 @@ CS.BAL = {
     },
     mungchi: {
       id: 'mungchi', name: '뭉치', role: '생존 · 지원',
-      sprite: 'hero_bichon', portrait: 'portrait_bichon',
+      sprite: 'hero_bichon', walk: ['hero_bichon_walk1', 'hero_bichon_walk2'], portrait: 'portrait_bichon',
       hp: 4, speed: 193, fire: 0.1755, dmg: 10, jumps: 1, jumpV: 700,
-      hitW: 26, hitH: 58, hitScale: 0.58,
+      scale: 0.28, hitW: 40, hitH: 34,
       homing: true, homingTurn: 1.9, homingRange: 460, bulletSpeed: 780,
       turret: true, turretCD: 0.55, turretDmg: 5, turretRange: 520,
       bombR: 156, bombCD: 3.0, bombDmg: 60, bombs: 3,

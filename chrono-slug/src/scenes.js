@@ -29,6 +29,12 @@ CS.BootScene = class BootScene extends Phaser.Scene {
     this.load.image('hero_male', A + 'hero_male.webp' + V);
     this.load.image('hero_female', A + 'hero_female.webp' + V);
     this.load.image('hero_bichon', A + 'hero_bichon.webp' + V);
+    this.load.image('hero_male_walk1', A + 'hero_male_walk1.webp' + V);
+    this.load.image('hero_male_walk2', A + 'hero_male_walk2.webp' + V);
+    this.load.image('hero_female_walk1', A + 'hero_female_walk1.webp' + V);
+    this.load.image('hero_female_walk2', A + 'hero_female_walk2.webp' + V);
+    this.load.image('hero_bichon_walk1', A + 'hero_bichon_walk1.webp' + V);
+    this.load.image('hero_bichon_walk2', A + 'hero_bichon_walk2.webp' + V);
     this.load.image('portrait_male', A + 'portrait_male.webp' + V);
     this.load.image('portrait_female', A + 'portrait_female.webp' + V);
     this.load.image('portrait_bichon', A + 'portrait_bichon.webp' + V);
@@ -267,7 +273,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     cam.scrollX = 0;
 
     // 플레이어
-    this.player = new CS.Player(this, 420, B.GROUND - 74, this.heroId);
+    this.player = new CS.Player(this, 420, CS.Player.feetY(B.HEROES[this.heroId] || B.HEROES.minho), this.heroId);
     this.physics.add.collider(this.player, this.ground);
 
     // 그룹
