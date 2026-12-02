@@ -8,7 +8,7 @@ CS.BAL = {
   VIEW_W: 1280,
   VIEW_H: 720,
   WORLD_W: 6400,
-  GROUND: 620,          // 발이 닿는 지면 y
+  GROUND: 636,          // 발이 닿는 지면 y
 
   D0: 10,               // 기본 탄 1발 데미지
   INVULN: 1.35,         // 피격 무적(초)

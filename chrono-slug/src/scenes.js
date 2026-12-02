@@ -264,7 +264,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     cam.scrollX = 0;
 
     // 플레이어
-    this.player = new CS.Player(this, 170, B.GROUND - 74, this.heroId);
+    this.player = new CS.Player(this, 420, B.GROUND - 74, this.heroId);
     this.physics.add.collider(this.player, this.ground);
 
     // 그룹
@@ -637,7 +637,9 @@ CS.StageScene = class StageScene extends Phaser.Scene {
       y = Phaser.Math.Between(140, 260);
     } else {
       x = left ? a.x0 + 70 : a.x1 - 70;
-      y = B.GROUND - (m.h * 1.0) / 2 - 2;
+      const texKey = type === 'drone' ? 'enemy_scandrone' : 'enemy_' + type;
+      const texH = this.textures.get(texKey).getSourceImage().height;
+      y = B.GROUND - (texH * m.scale) / 2;
     }
     // 워프 인 연출
     CS.Fx.ring(this, x, y, 70, 0xb07cff, 380);

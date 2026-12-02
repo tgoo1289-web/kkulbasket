@@ -114,7 +114,7 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
     this.setFlipX(this.face < 0);
     this.aim = this.computeAim(target, ctl);
 
-    if (this.fireT <= 0) {
+    if (this.fireT <= 0 && (target || ctl.y < -0.55)) {
       this.fire();
       this.fireT = def.fire * this.fireMul;
     }

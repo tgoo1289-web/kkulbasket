@@ -156,7 +156,7 @@ CS.Hud = class Hud {
     // HP 바
     this.hpBg = scene.add.graphics();
     S.add(this.hpBg);
-    this.hpText = scene.add.text(272, 40, '', {
+    this.hpText = scene.add.text(262, 38, '', {
       fontFamily: CS.FONT, fontSize: '12px', color: '#cfe9ff'
     });
     S.add(this.hpText);
@@ -217,12 +217,12 @@ CS.Hud = class Hud {
     const p = this.player;
     this.hpBg.clear();
     this.hpBg.fillStyle(0x06101c, 0.9);
-    this.hpBg.fillRoundedRect(140, 40, 126, 16, 5);
-    const seg = 126 / p.maxHp;
+    this.hpBg.fillRoundedRect(140, 40, 116, 16, 5);
+    const seg = 112 / p.maxHp;
     for (let i = 0; i < p.maxHp; i++) {
       const on = i < p.hp;
       this.hpBg.fillStyle(on ? (p.hp <= 1 ? 0xff5566 : 0x4be0a0) : 0x1d2a3a, 1);
-      this.hpBg.fillRoundedRect(142 + i * seg + 1, 42, seg - 3, 12, 3);
+      this.hpBg.fillRoundedRect(142 + i * seg, 42, seg - 3, 12, 3);
     }
     this.hpText.setText(p.hp + '/' + p.maxHp);
   }
