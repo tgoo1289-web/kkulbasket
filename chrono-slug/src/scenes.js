@@ -577,9 +577,9 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     this.addCredit(kind === 'iris' ? 900 : 500, this.player.x, this.player.y - 80);
     this.addShard(kind === 'iris' ? 3 : 1, this.player.x + 30, this.player.y - 90);
     CS.Fx.flashWhite(this, 400);
-    if (this.bossTouch) this.bossTouch.destroy();
-    if (this.bossOverlap) this.bossOverlap.destroy();
-    if (this.bossCollide) this.bossCollide.destroy();
+    const safeDestroy = (c) => { try { if (c && c.world) c.destroy(); } catch (e) {} };
+    safeDestroy(this.bossTouch); safeDestroy(this.bossOverlap); safeDestroy(this.bossCollide);
+    this.bossTouch = this.bossOverlap = this.bossCollide = null;
     this.boss = null;
     this.clearEnemyBullets();
 
