@@ -493,8 +493,9 @@ CS.StageScene = class StageScene extends Phaser.Scene {
   startBoss(seg) {
     const B = BAL();
     this.phase = 'boss';
-    this.camLock = true;
     const cam = this.cameras.main;
+    cam.scrollX = Phaser.Math.Clamp(this.player.x - 640, 0, B.WORLD_W - 1280);
+    this.camLock = true;
     this.arena = { x0: cam.scrollX, x1: cam.scrollX + 1280 };
     this.playerClamp = { x0: cam.scrollX + 60, x1: cam.scrollX + 1220 };
     this.hud.setWave(seg.kind === 'walker' ? 'MID BOSS' : 'FINAL BOSS');
@@ -595,8 +596,9 @@ CS.StageScene = class StageScene extends Phaser.Scene {
   /* ---------- 웨이브 ---------- */
   startWave(seg) {
     this.phase = 'wave';
-    this.camLock = true;
     const cam = this.cameras.main;
+    cam.scrollX = Phaser.Math.Clamp(this.player.x - 640, 0, CS.BAL.WORLD_W - 1280);
+    this.camLock = true;
     this.arena = { x0: cam.scrollX, x1: cam.scrollX + 1280 };
     this.playerClamp = { x0: cam.scrollX + 50, x1: cam.scrollX + 1230 };
     this.hud.setWave(seg.name + ' · 잠금');
