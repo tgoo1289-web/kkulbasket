@@ -330,6 +330,45 @@ CS.Hud = class Hud {
 
   }
 
+  /* 실패 화면 — UI 씬에 그려야 HUD 위에 올라간다 */
+  showGameOver(stats, onRetry, onSelect) {
+    const scene = this.scene;
+    this.hideBoss();
+    this.setWave('');
+    const c = scene.add.container(0, 0).setDepth(2600);
+    c.add(scene.add.rectangle(640, 360, 1280, 720, 0x05070d, 0.9));
+    c.add(scene.add.text(640, 232, 'MISSION FAILED', {
+      fontFamily: CS.FONT, fontSize: '62px', color: '#ff6b81', fontStyle: 'bold',
+      stroke: '#2a0710', strokeThickness: 8
+    }).setOrigin(0.5));
+    c.add(scene.add.text(640, 300, '크레딧 ' + stats.credits + '  ·  조각 ' + stats.shards + '  ·  처치 ' + stats.kills, {
+      fontFamily: CS.FONT, fontSize: '21px', color: '#b9d6e8'
+    }).setOrigin(0.5));
+    c.add(scene.add.text(640, 336, '강화 카드는 웨이브를 넘길 때마다 — 폭탄은 아껴서 보스전에', {
+      fontFamily: CS.FONT, fontSize: '16px', color: '#6f93a8'
+    }).setOrigin(0.5));
+    this.panelBtn(c, 490, 470, '다시 도전', 0x2fd6a0, onRetry);
+    this.panelBtn(c, 790, 470, '캐릭터 변경', 0x66d9ff, onSelect);
+    return c;
+  }
+
+  panelBtn(parent, x, y, label, color, cb) {
+    const scene = this.scene;
+    const c = scene.add.container(x, y);
+    const g = scene.add.graphics();
+    g.fillStyle(color, 0.18); g.fillRoundedRect(-150, -38, 300, 76, 16);
+    g.lineStyle(3, color, 0.9); g.strokeRoundedRect(-150, -38, 300, 76, 16);
+    c.add(g);
+    c.add(scene.add.text(0, 0, label, {
+      fontFamily: CS.FONT, fontSize: '26px', color: '#f2fbff', fontStyle: 'bold'
+    }).setOrigin(0.5));
+    c.setSize(300, 76);
+    c.setInteractive(new Phaser.Geom.Rectangle(0, 0, 300, 76), Phaser.Geom.Rectangle.Contains);
+    c.on('pointerdown', () => { CS.Sfx.select(); cb(); });
+    parent.add(c);
+    return c;
+  }
+
   /* 하단 초상화 대화 + SKIP */
   showDialogue(lines, onDone) {
     const scene = this.scene;

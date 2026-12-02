@@ -541,13 +541,19 @@ CS.StageScene = class StageScene extends Phaser.Scene {
 
   addIrisPlatforms() {
     const B = BAL();
-    [this.arena.x0 + 300, this.arena.x1 - 300].forEach((x) => {
-      const p = this.platforms.create(x, B.GROUND - 150, 'px');
-      p.setDisplaySize(220, 18).refreshBody();
-      p.setVisible(true).setTint(0x3a4a63).setAlpha(0.95);
+    [this.arena.x0 + 310, this.arena.x1 - 310].forEach((x) => {
+      const y = B.GROUND - 104;
+      const p = this.platforms.create(x, y, 'px');
+      p.setDisplaySize(230, 20).refreshBody();
+      p.setVisible(false);
       p.body.checkCollision.down = false;
       p.body.checkCollision.left = false;
       p.body.checkCollision.right = false;
+      const g = this.add.graphics().setDepth(22);
+      g.fillStyle(0x121c29, 0.96); g.fillRoundedRect(x - 115, y - 10, 230, 20, 7);
+      g.fillStyle(0x66e0ff, 0.7); g.fillRoundedRect(x - 113, y - 9, 226, 4, 2);
+      g.lineStyle(2, 0x3f7fa8, 0.85); g.strokeRoundedRect(x - 115, y - 10, 230, 20, 7);
+      g.fillStyle(0x66e0ff, 0.1); g.fillRect(x - 100, y + 10, 200, 26);
     });
     this.physics.add.collider(this.player, this.platforms);
   }
@@ -771,21 +777,13 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     this.phase = 'dead';
     CS.Sfx.dead();
     this.cameras.main.shake(400, 0.016);
-    this.hud.setWave('');
-    this.time.delayedCall(600, () => this.showGameOver());
-  }
-
-  showGameOver() {
-    const c = this.add.container(0, 0).setScrollFactor(0).setDepth(2400);
-    c.add(this.add.rectangle(640, 360, 1280, 720, 0x05070d, 0.86));
-    c.add(this.add.text(640, 250, 'MISSION FAILED', {
-      fontFamily: CS.FONT, fontSize: '58px', color: '#ff6b81', fontStyle: 'bold'
-    }).setOrigin(0.5));
-    c.add(this.add.text(640, 316, '크레딧 ' + this.credits + ' · 조각 ' + this.shards + ' · 처치 ' + this.kills, {
-      fontFamily: CS.FONT, fontSize: '20px', color: '#b9d6e8'
-    }).setOrigin(0.5));
-    this.makeBtn(c, 490, 460, '다시 도전', 0x2fd6a0, () => this.scene.restart({ hero: this.heroId }));
-    this.makeBtn(c, 790, 460, '캐릭터 변경', 0x66d9ff, () => this.scene.start('select'));
+    this.time.delayedCall(700, () => {
+      this.hud.showGameOver(
+        { credits: this.credits, shards: this.shards, kills: this.kills },
+        () => this.scene.restart({ hero: this.heroId }),
+        () => this.scene.start('select')
+      );
+    });
   }
 
   finishStage() {
