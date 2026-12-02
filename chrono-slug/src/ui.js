@@ -57,7 +57,7 @@ CS.Controls = class Controls {
     }).setOrigin(0.5);
     c.add(t);
     c.setSize(r * 2, r * 2);
-    c.setInteractive(new Phaser.Geom.Circle(0, 0, r), Phaser.Geom.Circle.Contains);
+    c.setInteractive(new Phaser.Geom.Circle(r, r, r), Phaser.Geom.Circle.Contains);
     c.on('pointerdown', (p, lx, ly, ev) => {
       ev && ev.stopPropagation && ev.stopPropagation();
       scene.tweens.add({ targets: c, scale: 0.92, duration: 70, yoyo: true });
@@ -304,7 +304,7 @@ CS.Hud = class Hud {
       }).setOrigin(0.5));
 
       box.setSize(280, 300);
-      box.setInteractive(new Phaser.Geom.Rectangle(-140, -150, 280, 300), Phaser.Geom.Rectangle.Contains);
+      box.setInteractive(new Phaser.Geom.Rectangle(0, 0, 280, 300), Phaser.Geom.Rectangle.Contains);
       box.on('pointerover', () => scene.tweens.add({ targets: box, scale: 1.04, duration: 100 }));
       box.on('pointerout', () => scene.tweens.add({ targets: box, scale: 1, duration: 100 }));
       box.on('pointerdown', () => pick(i));

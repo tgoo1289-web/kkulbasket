@@ -176,7 +176,7 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
       if (!b) break;
     }
     const flash = this.scene.add.image(mx + this.face * 8, my, 'dot')
-      .setTint(0xffffff).setBlendMode(Phaser.BlendModes.ADD).setScale(1.6).setDepth(40);
+      .setTint(0xffffff).setBlendMode(Phaser.BlendModes.ADD).setScale(1.0).setAlpha(0.9).setDepth(40);
     this.scene.tweens.add({ targets: flash, alpha: 0, scale: 0.3, duration: 80, onComplete: () => flash.destroy() });
     CS.Sfx.shoot();
   }

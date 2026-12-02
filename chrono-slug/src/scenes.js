@@ -191,7 +191,7 @@ CS.SelectScene = class SelectScene extends Phaser.Scene {
       }).setOrigin(0.5));
 
       c.setSize(372, 470);
-      c.setInteractive(new Phaser.Geom.Rectangle(-186, -230, 372, 470), Phaser.Geom.Rectangle.Contains);
+      c.setInteractive(new Phaser.Geom.Rectangle(0, 0, 372, 470), Phaser.Geom.Rectangle.Contains);
       c.on('pointerover', () => this.tweens.add({ targets: c, scale: 1.03, duration: 120 }));
       c.on('pointerout', () => this.tweens.add({ targets: c, scale: 1, duration: 120 }));
       c.on('pointerdown', () => this.choose(id, c));
@@ -383,7 +383,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
 
     this.pBullets.getChildren().forEach((b) => {
       if (!b.active) return;
-      if (b.x < lo || b.x > hi || b.y < -120 || b.y > 800) { kill(b); return; }
+      if (b.x < lo || b.x > hi || b.y < -120 || b.y > CS.BAL.GROUND + 6) { kill(b); return; }
       if (b.homing && b.turn) {
         const t = this.nearestTarget(b.x, b.y, 520);
         if (t) {
@@ -805,7 +805,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
       fontFamily: CS.FONT, fontSize: '26px', color: '#f2fbff', fontStyle: 'bold'
     }).setOrigin(0.5));
     c.setSize(300, 76);
-    c.setInteractive(new Phaser.Geom.Rectangle(-150, -38, 300, 76), Phaser.Geom.Rectangle.Contains);
+    c.setInteractive(new Phaser.Geom.Rectangle(0, 0, 300, 76), Phaser.Geom.Rectangle.Contains);
     c.on('pointerdown', () => { CS.Sfx.select(); cb(); });
     parent.add(c);
     return c;
@@ -870,7 +870,7 @@ CS.ResultScene = class ResultScene extends Phaser.Scene {
       fontFamily: CS.FONT, fontSize: '26px', color: '#f2fbff', fontStyle: 'bold'
     }).setOrigin(0.5));
     c.setSize(300, 76);
-    c.setInteractive(new Phaser.Geom.Rectangle(-150, -38, 300, 76), Phaser.Geom.Rectangle.Contains);
+    c.setInteractive(new Phaser.Geom.Rectangle(0, 0, 300, 76), Phaser.Geom.Rectangle.Contains);
     c.on('pointerdown', () => { CS.Sfx.select(); cb(); });
     return c;
   }
