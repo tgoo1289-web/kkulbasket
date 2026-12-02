@@ -420,6 +420,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     b.crit = !!opts.crit;
     b.homing = !!opts.homing;
     b.turn = opts.turn || 0;
+    b.fromAbove = !!opts.fromAbove;
     b.hitSet = [];
     b.setTint(opts.tint || 0xffffff);
     return b;

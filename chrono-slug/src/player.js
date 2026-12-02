@@ -152,7 +152,7 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
     if (!target) return fwd;
     let ty = target.y - (target.hitOffsetY || 0);
     // 방패 봇: 위에서 쏠 때는 머리(방패 위)를 노린다
-    if (target.type === 'shield' && target.body && this.body.bottom < target.body.top - 4) {
+    if (target.type === 'shield' && target.body && this.body.bottom < CS.BAL.GROUND - 60) {
       ty = target.body.top + 8;
     }
     let a = Phaser.Math.Angle.Between(this.x, this.y - 16, target.x, ty);
@@ -176,6 +176,7 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
         homing: !!def.homing,
         turn: def.homingTurn || 0,
         range: def.homingRange || 0,
+        fromAbove: this.body.bottom < CS.BAL.GROUND - 60,
         tint: def.id === 'minho' ? 0x9ff3ff : def.id === 'seoa' ? 0xffd0f0 : 0xfff0a0
       });
       if (!b) break;

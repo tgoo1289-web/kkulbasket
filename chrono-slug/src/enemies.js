@@ -125,14 +125,10 @@ CS.Enemy = class Enemy extends Phaser.Physics.Arcade.Sprite {
   /* 방패 봇: 정면 + 몸통 높이 탄은 완전 방어. 점프 사격(머리 위)은 통함 */
   blocks(bullet) {
     if (this.type !== 'shield') return false;
-    const fromFront = (bullet.x - this.x) * this.face > 0;
-    // 방패 상단(몸통 위쪽 28%)보다 위로 들어오는 탄은 막지 못한다 → 점프 사격
-    const headTop = this.body.top + this.body.height * 0.28;
-    // 위에서 내려오는 탄(점프 사격)은 정면 방어를 통과한다
-    const vx = bullet.body ? Math.abs(bullet.body.velocity.x) : 1;
-    const vy = bullet.body ? Math.abs(bullet.body.velocity.y) : 0;
-    const flat = vy < vx * 0.75;
-    return fromFront && bullet.y > headTop && flat;
+    // 공중에서 쏜 탄(점프 사격)은 방패 위로 들어가 통한다
+    if (bullet.fromAbove) return false;
+    // 정면(방패가 향한 쪽)에서 날아온 탄은 완전 방어
+    return (bullet.x - this.x) * this.face > 0;
   }
 
   hit(dmg, opts) {
