@@ -48,6 +48,11 @@ CS.Boss = class Boss extends Phaser.Physics.Arcade.Sprite {
     this.stT -= dt;
     this.g.clear();
     const p = player;
+    if (this._lastState !== this.state) {
+      const tr = (this.scene.__bt = this.scene.__bt || []);
+      if (tr.length < 200) tr.push(this.state + '@' + Math.round(this.x));
+      this._lastState = this.state;
+    }
     if (this.kind === 'walker') this.updateWalker(dt, p);
     else this.updateIris(dt, p);
     this.updateMinions(dt, p);
@@ -153,6 +158,10 @@ CS.Boss = class Boss extends Phaser.Physics.Arcade.Sprite {
         break;
       }
     }
+    // 아레나 밖으로 나가지 않게 (돌진이 끝나지 않는 경우 방지)
+    if (this.x < ax0 - 70) { this.x = ax0 - 70; this.setVelocityX(0); }
+    if (this.x > ax1 + 70) { this.x = ax1 + 70; this.setVelocityX(0); }
+
     // 돌진 중 접촉 피해
     if (this.state === 'charge' && Math.abs(p.x - this.x) < 150 && p.y > this.y - 160) {
       p.hurt(1, this.x);
