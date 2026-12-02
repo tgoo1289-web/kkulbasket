@@ -150,7 +150,12 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
     const fwd = this.face > 0 ? 0 : Math.PI;
     if (ctl.y < -0.55) return -Math.PI / 2;  // 수동 위쪽 사격
     if (!target) return fwd;
-    let a = Phaser.Math.Angle.Between(this.x, this.y - 16, target.x, (target.y - (target.hitOffsetY || 0)));
+    let ty = target.y - (target.hitOffsetY || 0);
+    // 방패 봇: 위에서 쏠 때는 머리(방패 위)를 노린다
+    if (target.type === 'shield' && this.y < target.y - 30) {
+      ty = target.y - target.displayHeight * 0.42;
+    }
+    let a = Phaser.Math.Angle.Between(this.x, this.y - 16, target.x, ty);
     let rel = Phaser.Math.Angle.Wrap(a - fwd);
     rel = Phaser.Math.Clamp(rel, -Math.PI * 0.55, Math.PI * 0.55);
     return fwd + rel;
