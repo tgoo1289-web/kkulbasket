@@ -24,6 +24,7 @@ CS.BootScene = class BootScene extends Phaser.Scene {
 
     const A = 'assets/img/'; const V = '?v=' + (window.CS_VER || '1');
     this.load.image('bg_seoul', A + 'bg_seoul_wide.webp' + V);
+    this.load.image('bg_single', A + 'bg_seoul.webp' + V);
     this.load.image('fg_seoul', A + 'fg_seoul.webp' + V);
     this.load.image('hero_male', A + 'hero_male.webp' + V);
     this.load.image('hero_female', A + 'hero_female.webp' + V);
@@ -91,7 +92,7 @@ CS.TitleScene = class TitleScene extends Phaser.Scene {
 
   create() {
     const W = BAL().VIEW_W, H = BAL().VIEW_H;
-    const bg = this.add.image(0, 0, 'bg_seoul').setOrigin(0).setDisplaySize(W, H * 1.06);
+    const bg = this.add.image(0, 0, 'bg_single').setOrigin(0).setDisplaySize(W, H * 1.06);
     this.tweens.add({ targets: bg, y: -20, duration: 9000, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
     const dim = this.add.graphics();
@@ -144,7 +145,7 @@ CS.SelectScene = class SelectScene extends Phaser.Scene {
 
   create() {
     const W = BAL().VIEW_W, H = BAL().VIEW_H;
-    this.add.image(0, 0, 'bg_seoul').setOrigin(0).setDisplaySize(W, H * 1.06).setTint(0x8fa8c8);
+    this.add.image(0, 0, 'bg_single').setOrigin(0).setDisplaySize(W, H * 1.06).setTint(0x8fa8c8);
     const dim = this.add.graphics();
     dim.fillStyle(0x040811, 0.82); dim.fillRect(0, 0, W, H);
 
@@ -828,7 +829,7 @@ CS.ResultScene = class ResultScene extends Phaser.Scene {
     const d = this.data_;
     const B = BAL();
     const W = B.VIEW_W, H = B.VIEW_H;
-    this.add.image(0, 0, 'bg_seoul').setOrigin(0).setDisplaySize(W, H).setTint(0x9fb8d0);
+    this.add.image(0, 0, 'bg_single').setOrigin(0).setDisplaySize(W, H).setTint(0x9fb8d0);
     const dim = this.add.graphics();
     dim.fillStyle(0x04070f, 0.86); dim.fillRect(0, 0, W, H);
 
