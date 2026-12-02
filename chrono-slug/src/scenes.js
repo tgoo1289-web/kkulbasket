@@ -284,45 +284,29 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     // 월드 경계
     this.physics.world.setBounds(0, 0, B.WORLD_W, 720);
 
-    // HUD · 조작
-    this.hud = new CS.Hud(this, this.player);
-    this.controls = new CS.Controls(this, this.ctl);
-    this.hud.setCredit(0); this.hud.setShard(0);
+    // HUD · 조작은 별도 UI 씬(카메라 고정)에 — 스크롤 카메라에서도 터치가 정확히 먹는다
+    this.scene.stop('ui');
+    this.scene.launch('ui', { stage: this });
+    this.events.once('shutdown', () => { try { this.scene.stop('ui'); } catch (e) {} });
 
     // 웨이브 정의
     this.segments = [
       { type: 'wave', at: 900, seg: 0, name: 'WAVE 1',
-        spawn: [{ t: 'slime', n: 3 }, { t: 'trooper', n: 2 }] },
+        spawn: [{ t: 'slime', n: 4 }, { t: 'trooper', n: 3 }] },
       { type: 'wave', at: 2500, seg: 1, name: 'WAVE 2',
-        spawn: [{ t: 'drone', n: 3 }, { t: 'shield', n: 2 }, { t: 'trooper', n: 1 }] },
+        spawn: [{ t: 'drone', n: 3 }, { t: 'shield', n: 2 }, { t: 'trooper', n: 2 }] },
       { type: 'boss', at: 3560, kind: 'walker', seg: 2 },
       { type: 'boss', at: 5120, kind: 'iris', seg: 3 }
     ];
 
-    // 시작 연출
-    this.hud.banner('CH.1 · 서울 — 차원 균열', '#8fe6ff', 2400);
-    this.hud.setWave('출격');
-    const hint = this.add.text(640, 640, '왼쪽 스틱 이동 · 오른쪽 JUMP / BOMB · 사격은 자동', {
-      fontFamily: CS.FONT, fontSize: '17px', color: '#cfe9ff', backgroundColor: '#040b12aa',
-      padding: { x: 12, y: 6 }
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(1100);
-    this.time.delayedCall(5000, () => this.tweens.add({ targets: hint, alpha: 0, duration: 600, onComplete: () => hint.destroy() }));
-
     this.phase = 'run';
     this.player.inv = 1.2;
-
-    // 카드 키
-    this.input.keyboard && this.input.keyboard.on('keydown-ONE', () => this.keyCard1 && this.keyCard1());
-    this.input.keyboard && this.input.keyboard.on('keydown-TWO', () => this.keyCard2 && this.keyCard2());
-    this.input.keyboard && this.input.keyboard.on('keydown-THREE', () => this.keyCard3 && this.keyCard3());
   }
 
   /* ---------- 프레임 ---------- */
   update(time, delta) {
     const dt = Math.min(delta, 48) / 1000;
     const B = BAL();
-
-    this.controls.update();
 
     if (this.phase === 'run' || this.phase === 'wave' || this.phase === 'boss') {
       if (this.ctl.bombQueued) { this.ctl.bombQueued = false; this.player.bomb(); }
@@ -631,13 +615,15 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     const a = this.arena || { x0: this.cameras.main.scrollX, x1: this.cameras.main.scrollX + 1280 };
     const m = B.MOBS[type];
     let x, y;
-    const left = Math.random() < 0.5;
+    const px = this.player.x;
+    const dir = Math.random() < 0.5 ? -1 : 1;
     if (type === 'drone') {
-      x = Phaser.Math.Between(a.x0 + 220, a.x1 - 220);
-      y = Phaser.Math.Between(140, 260);
+      x = Phaser.Math.Clamp(px + (Math.random() - 0.5) * 760, a.x0 + 150, a.x1 - 150);
+      y = Phaser.Math.Between(150, 250);
     } else {
-      x = left ? a.x0 + 70 : a.x1 - 70;
-      const texKey = type === 'drone' ? 'enemy_scandrone' : 'enemy_' + type;
+      const dist = type === 'shield' ? 470 : 360;
+      x = Phaser.Math.Clamp(px + dir * (dist + Math.random() * 170), a.x0 + 80, a.x1 - 80);
+      const texKey = 'enemy_' + type;
       const texH = this.textures.get(texKey).getSourceImage().height;
       y = B.GROUND - (texH * m.scale) / 2;
     }

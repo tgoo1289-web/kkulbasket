@@ -16,7 +16,7 @@ window.addEventListener('load', function () {
     },
     input: { activePointers: 4 },
     render: { antialias: true, pixelArt: false, roundPixels: false },
-    scene: [CS.BootScene, CS.TitleScene, CS.SelectScene, CS.StageScene, CS.ResultScene]
+    scene: [CS.BootScene, CS.TitleScene, CS.SelectScene, CS.StageScene, CS.UIScene, CS.ResultScene]
   };
 
   CS.game = new Phaser.Game(cfg);

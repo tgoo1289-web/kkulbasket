@@ -5,9 +5,10 @@ CS.FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-ser
 
 /* ---------------- 조작 (조이스틱 + JUMP/BOMB) ---------------- */
 CS.Controls = class Controls {
-  constructor(scene, ctl) {
+  constructor(scene, ctl, player) {
     this.scene = scene;
     this.ctl = ctl;
+    this.player = player;
     this.joyId = null;
     this.base = { x: 172, y: 566, r: 84 };
     this.knobOff = { x: 0, y: 0 };
@@ -56,7 +57,7 @@ CS.Controls = class Controls {
     }).setOrigin(0.5);
     c.add(t);
     c.setSize(r * 2, r * 2);
-    c.setInteractive(new Phaser.Geom.Circle(r, r, r), Phaser.Geom.Circle.Contains);
+    c.setInteractive(new Phaser.Geom.Circle(0, 0, r), Phaser.Geom.Circle.Contains);
     c.on('pointerdown', (p, lx, ly, ev) => {
       ev && ev.stopPropagation && ev.stopPropagation();
       scene.tweens.add({ targets: c, scale: 0.92, duration: 70, yoyo: true });
@@ -119,8 +120,8 @@ CS.Controls = class Controls {
       if (b && !this.prevBomb) this.ctl.bombQueued = true;
       this.prevBomb = b;
     }
-    this.setBombCount(this.scene.player ? this.scene.player.bombs : 0,
-      this.scene.player ? this.scene.player.bombCool <= 0 : true);
+    const p = this.player || this.scene.player;
+    this.setBombCount(p ? p.bombs : 0, p ? p.bombCool <= 0 : true);
   }
 };
 
@@ -139,10 +140,7 @@ CS.Hud = class Hud {
     pg.lineStyle(3, 0x74d7ff, 0.55);
     pg.strokeRoundedRect(18, 18, 88, 88, 14);
     S.add(pg);
-    const portrait = scene.add.image(62, 62, player.def.portrait).setDisplaySize(76, 76);
-    const mask = scene.make.graphics();
-    mask.fillRoundedRect(24, 24, 76, 76, 10);
-    portrait.setMask(mask.createGeometryMask());
+    const portrait = scene.add.image(62, 62, player.def.portrait).setDisplaySize(74, 74);
     S.add(portrait);
 
     // 이름 / 역할
@@ -328,10 +326,8 @@ CS.Hud = class Hud {
       });
     };
 
-    this.scene.keyCard1 = () => pick(0);
-    this.scene.keyCard2 = () => pick(1);
-    this.scene.keyCard3 = () => pick(2);
-    this.cardClose = () => { this.scene.keyCard1 = this.scene.keyCard2 = this.scene.keyCard3 = null; };
+    this.pickFns = [() => pick(0), () => pick(1), () => pick(2)];
+
   }
 
   /* 하단 초상화 대화 + SKIP */
@@ -389,5 +385,50 @@ CS.Hud = class Hud {
     skip.on('pointerdown', (p, lx, ly, ev) => { ev && ev.stopPropagation && ev.stopPropagation(); finish(); });
     show(0);
     return { finish };
+  }
+};
+
+
+/* ---------------- UI 씬 (카메라가 스크롤되지 않아 터치가 정확) ---------------- */
+CS.UIScene = class UIScene extends Phaser.Scene {
+  constructor() { super({ key: 'ui' }); }
+
+  create(data) {
+    const stage = data.stage;
+    this.stageScene = stage;
+    this.player = stage.player;
+    this.ctl = stage.ctl;
+
+    this.hud = new CS.Hud(this, this.player);
+    this.controls = new CS.Controls(this, this.ctl, this.player);
+    this.hud.setCredit(stage.credits || 0);
+    this.hud.setShard(stage.shards || 0);
+
+    stage.hud = this.hud;
+    stage.controls = this.controls;
+
+    this.hud.banner('CH.1 · 서울 — 차원 균열', '#8fe6ff', 2400);
+    this.hud.setWave('출격');
+
+    const hint = this.add.text(640, 646, '왼쪽 스틱 이동 · 오른쪽 JUMP / BOMB · 사격은 자동', {
+      fontFamily: CS.FONT, fontSize: '17px', color: '#cfe9ff', backgroundColor: '#040b12cc',
+      padding: { x: 12, y: 6 }
+    }).setOrigin(0.5).setDepth(1001);
+    this.tweens.add({ targets: hint, alpha: 0, delay: 4600, duration: 700, onComplete: () => hint.destroy() });
+
+    if (this.input.keyboard) {
+      this.input.keyboard.on('keydown-ONE', () => this.pick(0));
+      this.input.keyboard.on('keydown-TWO', () => this.pick(1));
+      this.input.keyboard.on('keydown-THREE', () => this.pick(2));
+    }
+  }
+
+  pick(i) {
+    const f = this.hud && this.hud.pickFns && this.hud.pickFns[i];
+    if (f) f();
+  }
+
+  update() {
+    if (this.controls) this.controls.update();
   }
 };
