@@ -127,7 +127,11 @@ CS.Enemy = class Enemy extends Phaser.Physics.Arcade.Sprite {
     if (this.type !== 'shield') return false;
     const fromFront = (bullet.x - this.x) * this.face < 0;
     const headTop = this.y - this.displayHeight * 0.30;
-    return fromFront && bullet.y > headTop;
+    // 위에서 내려오는 탄(점프 사격)은 정면 방어를 통과한다
+    const vx = bullet.body ? Math.abs(bullet.body.velocity.x) : 1;
+    const vy = bullet.body ? Math.abs(bullet.body.velocity.y) : 0;
+    const flat = vy < vx * 0.75;
+    return fromFront && bullet.y > headTop && flat;
   }
 
   hit(dmg, opts) {
