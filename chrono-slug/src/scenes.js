@@ -23,7 +23,7 @@ CS.BootScene = class BootScene extends Phaser.Scene {
     this.load.on('progress', (v) => { bar.width = 516 * v; });
 
     const A = 'assets/img/'; const V = '?v=' + (window.CS_VER || '1');
-    this.load.image('bg_seoul', A + 'bg_seoul.webp' + V);
+    this.load.image('bg_seoul', A + 'bg_seoul_wide.webp' + V);
     this.load.image('fg_seoul', A + 'fg_seoul.webp' + V);
     this.load.image('hero_male', A + 'hero_male.webp' + V);
     this.load.image('hero_female', A + 'hero_female.webp' + V);
@@ -510,6 +510,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
       this.physics.add.collider(this.boss, this.ground);
       this.hud.setBoss(def.name, this.boss.hp, this.boss.maxHp);
       this.bossOverlap = this.physics.add.overlap(this.pBullets, this.boss, this.onBulletHitBoss, null, this);
+      if (seg.kind === 'walker') this.bossCollide = this.physics.add.collider(this.player, this.boss);
       this.bossTouch = this.physics.add.overlap(this.player, this.boss, (p) => { if (!p.dead) p.hurt(1, this.boss.x); }, null, this);
       CS.Sfx.warn();
       this.hud.banner('⚠ ' + def.name, '#ff8ab0', 2200);
@@ -572,6 +573,7 @@ CS.StageScene = class StageScene extends Phaser.Scene {
     CS.Fx.flashWhite(this, 400);
     if (this.bossTouch) this.bossTouch.destroy();
     if (this.bossOverlap) this.bossOverlap.destroy();
+    if (this.bossCollide) this.bossCollide.destroy();
     this.boss = null;
     this.clearEnemyBullets();
 

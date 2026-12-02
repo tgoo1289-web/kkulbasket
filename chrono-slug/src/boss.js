@@ -31,7 +31,7 @@ CS.Boss = class Boss extends Phaser.Physics.Arcade.Sprite {
     if (kind === 'walker') {
       this.body.setSize(B.w / B.scale, B.h / B.scale);
       this.body.setOffset((460 - B.w / B.scale) / 2, 442 - B.h / B.scale);
-      this.body.setImmovable(true);
+      this.body.setMass(400);
       this.setCollideWorldBounds(false);
     } else {
       this.body.setAllowGravity(false);
