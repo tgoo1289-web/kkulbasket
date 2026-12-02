@@ -22,27 +22,27 @@ CS.BootScene = class BootScene extends Phaser.Scene {
 
     this.load.on('progress', (v) => { bar.width = 516 * v; });
 
-    const A = 'assets/img/';
-    this.load.image('bg_seoul', A + 'bg_seoul.webp');
-    this.load.image('fg_seoul', A + 'fg_seoul.webp');
-    this.load.image('hero_male', A + 'hero_male.webp');
-    this.load.image('hero_female', A + 'hero_female.webp');
-    this.load.image('hero_bichon', A + 'hero_bichon.webp');
-    this.load.image('portrait_male', A + 'portrait_male.webp');
-    this.load.image('portrait_female', A + 'portrait_female.webp');
-    this.load.image('portrait_bichon', A + 'portrait_bichon.webp');
-    this.load.image('portrait_jian', A + 'portrait_jian.webp');
-    this.load.image('portrait_doctor', A + 'portrait_doctor.webp');
-    this.load.image('enemy_slime', A + 'enemy_slime.webp');
-    this.load.image('enemy_trooper', A + 'enemy_trooper.webp');
-    this.load.image('enemy_scandrone', A + 'enemy_scandrone.webp');
-    this.load.image('enemy_shield', A + 'enemy_shield.webp');
-    this.load.image('boss_walker', A + 'boss_walker.webp');
-    this.load.image('boss_iris', A + 'boss_iris.webp');
-    this.load.image('icon_credit', A + 'icon_credit.webp');
-    this.load.image('icon_shard', A + 'icon_shard.webp');
-    this.load.image('npc_doctor', A + 'npc_doctor.webp');
-    this.load.image('plane_player', A + 'plane_player.webp');
+    const A = 'assets/img/'; const V = '?v=' + (window.CS_VER || '1');
+    this.load.image('bg_seoul', A + 'bg_seoul.webp' + V);
+    this.load.image('fg_seoul', A + 'fg_seoul.webp' + V);
+    this.load.image('hero_male', A + 'hero_male.webp' + V);
+    this.load.image('hero_female', A + 'hero_female.webp' + V);
+    this.load.image('hero_bichon', A + 'hero_bichon.webp' + V);
+    this.load.image('portrait_male', A + 'portrait_male.webp' + V);
+    this.load.image('portrait_female', A + 'portrait_female.webp' + V);
+    this.load.image('portrait_bichon', A + 'portrait_bichon.webp' + V);
+    this.load.image('portrait_jian', A + 'portrait_jian.webp' + V);
+    this.load.image('portrait_doctor', A + 'portrait_doctor.webp' + V);
+    this.load.image('enemy_slime', A + 'enemy_slime.webp' + V);
+    this.load.image('enemy_trooper', A + 'enemy_trooper.webp' + V);
+    this.load.image('enemy_scandrone', A + 'enemy_scandrone.webp' + V);
+    this.load.image('enemy_shield', A + 'enemy_shield.webp' + V);
+    this.load.image('boss_walker', A + 'boss_walker.webp' + V);
+    this.load.image('boss_iris', A + 'boss_iris.webp' + V);
+    this.load.image('icon_credit', A + 'icon_credit.webp' + V);
+    this.load.image('icon_shard', A + 'icon_shard.webp' + V);
+    this.load.image('npc_doctor', A + 'npc_doctor.webp' + V);
+    this.load.image('plane_player', A + 'plane_player.webp' + V);
   }
 
   create() {
