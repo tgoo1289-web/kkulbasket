@@ -68,6 +68,13 @@ CS.Controls = class Controls {
     return c;
   }
 
+  setVisible(v) {
+    this.ring.setVisible(v);
+    this.knob.setVisible(v);
+    this.jumpBtn.setVisible(v);
+    this.bombBtn.setVisible(v);
+  }
+
   setBombCount(n, ready) {
     this.bombBtn.list[1].setText('BOMB');
     this.bombBtn.setAlpha(ready && n > 0 ? 1 : 0.45);
@@ -271,6 +278,8 @@ CS.Hud = class Hud {
   /* 3장 카드 선택 — 적·탄막이 0인 안전 구간에서만 호출 */
   showCards(pool, onPick) {
     const scene = this.scene;
+    const ctrl = this.scene.controls;
+    if (ctrl) ctrl.setVisible(false);
     const c = scene.add.container(0, 0).setScrollFactor(0).setDepth(2000);
     const dim = scene.add.rectangle(640, 360, 1280, 720, 0x03060c, 0.78);
     c.add(dim);
@@ -322,7 +331,7 @@ CS.Hud = class Hud {
       CS.Fx.flashWhite(scene, 180);
       this.scene.tweens.add({
         targets: c, alpha: 0, duration: 200,
-        onComplete: () => { c.destroy(); onPick && onPick(card); }
+        onComplete: () => { c.destroy(); if (ctrl) ctrl.setVisible(true); onPick && onPick(card); }
       });
     };
 
@@ -335,6 +344,7 @@ CS.Hud = class Hud {
     const scene = this.scene;
     this.hideBoss();
     this.setWave('');
+    if (scene.controls) scene.controls.setVisible(false);
     const c = scene.add.container(0, 0).setDepth(2600);
     c.add(scene.add.rectangle(640, 360, 1280, 720, 0x05070d, 0.9));
     c.add(scene.add.text(640, 232, 'MISSION FAILED', {
@@ -372,6 +382,8 @@ CS.Hud = class Hud {
   /* 하단 초상화 대화 + SKIP */
   showDialogue(lines, onDone) {
     const scene = this.scene;
+    const ctrl = this.scene.controls;
+    if (ctrl) ctrl.setVisible(false);
     const c = scene.add.container(0, 0).setScrollFactor(0).setDepth(2100);
     const g = scene.add.graphics();
     g.fillStyle(0x04080f, 0.9); g.fillRoundedRect(70, 500, 1140, 190, 16);
@@ -388,9 +400,10 @@ CS.Hud = class Hud {
     });
     c.add(nameT); c.add(bodyT);
     const skip = scene.add.text(1180, 512, 'SKIP ▶', {
-      fontFamily: CS.FONT, fontSize: '16px', color: '#9fb4c8'
-    }).setOrigin(1, 0).setInteractive({ useHandCursor: true });
-    c.add(skip);
+      fontFamily: CS.FONT, fontSize: '18px', color: '#b9d0e2'
+    }).setOrigin(1, 0);
+    const skipZone = scene.add.zone(1120, 528, 130, 56).setOrigin(0, 0).setInteractive({ useHandCursor: true });
+    c.add(skip); c.add(skipZone);
 
     let idx = 0, done = false;
     const show = (i) => {
@@ -407,8 +420,9 @@ CS.Hud = class Hud {
         callback: () => { n++; bodyT.setText(full.slice(0, n)); }
       });
     };
-    const next = () => {
+    const next = (ptr) => {
       if (done) return;
+      if (ptr && ptr.x > 1100 && ptr.y > 496 && ptr.y < 570) return;
       idx++;
       if (idx >= lines.length) finish();
       else { CS.Sfx.select(); show(idx); }
@@ -417,11 +431,11 @@ CS.Hud = class Hud {
       if (done) return;
       done = true;
       scene.input.off('pointerdown', next);
-      skip.off('pointerdown', finish);
-      scene.tweens.add({ targets: c, alpha: 0, duration: 200, onComplete: () => { c.destroy(); onDone && onDone(); } });
+      skipZone.off('pointerdown', finish);
+      scene.tweens.add({ targets: c, alpha: 0, duration: 200, onComplete: () => { c.destroy(); if (ctrl) ctrl.setVisible(true); onDone && onDone(); } });
     };
     scene.input.on('pointerdown', next);
-    skip.on('pointerdown', (p, lx, ly, ev) => { ev && ev.stopPropagation && ev.stopPropagation(); finish(); });
+    skipZone.on('pointerdown', (p, lx, ly, ev) => { ev && ev.stopPropagation && ev.stopPropagation(); finish(); });
     show(0);
     return { finish };
   }

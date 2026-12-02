@@ -200,14 +200,13 @@ CS.Player = class Player extends Phaser.Physics.Arcade.Sprite {
 
   hurt(n, fromX) {
     if (this.dead || this.inv > 0) return;
-    this.hp -= n;
+    this.hp = Math.max(0, this.hp - n);
     this.inv = CS.BAL.INVULN;
     CS.Sfx.hurt();
     CS.Fx.burst(this.scene, this.x, this.y - 10, 0xff5566, 8, 220, 8);
     this.scene.cameras.main.shake(180, 0.01);
     this.scene.hud.refreshHp();
     if (this.hp <= 0) {
-      this.hp = 0;
       this.dead = true;
       this.setVelocity(0, -260);
       this.scene.onPlayerDead();

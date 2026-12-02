@@ -857,7 +857,7 @@ CS.ResultScene = class ResultScene extends Phaser.Scene {
       this.add.text(880, y, r[1], { fontFamily: CS.FONT, fontSize: '22px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(1, 0.5);
     });
 
-    this.add.text(W / 2, 566, '다음 업데이트: ✈️ CH.1-B 비행기 특별전 · 아지트', {
+    this.add.text(W / 2, 556, '다음 업데이트: ✈️ CH.1-B 비행기 특별전 · 아지트', {
       fontFamily: CS.FONT, fontSize: '16px', color: '#6f93a8'
     }).setOrigin(0.5);
 
