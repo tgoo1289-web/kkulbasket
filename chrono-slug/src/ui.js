@@ -323,8 +323,9 @@ CS.Hud = class Hud {
     });
 
     const pick = (i) => {
-      if (c.getData('done')) return;
+      if (!c.active || c.getData('done')) return;
       c.setData('done', true);
+      this.pickFns = null;
       const card = pool[i];
       CS.Sfx.card();
       try { card.apply(this.player, this.player); } catch (e) { console.warn(e); }
