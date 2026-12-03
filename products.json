@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "notice": "곧 첫 번째 꿀템이 올라옵니다 🍯",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -27,6 +27,16 @@
       "point": "19,890원 · 리뷰 1.0만+ · 로켓배송",
       "url": "https://link.coupang.com/a/i7g6n8wl1o",
       "price": 19890,
+      "rocket": true,
+      "category": "주방가전",
+      "hidden": false
+    },
+    {
+      "no": 3,
+      "name": "Bear 올스텐 다용도 7구 계란찜기 (1단, ZDQ-B07C3)",
+      "point": "28,200원 · 34% 할인 · 리뷰 1.0만+ · 로켓배송",
+      "url": "https://link.coupang.com/a/jaHmUTXMAu",
+      "price": 28200,
       "rocket": true,
       "category": "주방가전",
       "hidden": false
