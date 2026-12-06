@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-03",
+    "updated": "2026-12-07",
     "notice": "영상 속 번호를 눌러 바로 확인하세요!",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -37,6 +37,16 @@
       "point": "28,200원 · 34% 할인 · 리뷰 1.0만+ · 로켓배송",
       "url": "https://link.coupang.com/a/jaHmUTXMAu",
       "price": 28200,
+      "rocket": true,
+      "category": "주방가전",
+      "hidden": false
+    },
+    {
+      "no": 4,
+      "name": "필립스 3000 시리즈 무선 전기 주전자 (HD9318/20, 1.7L, 블랙)",
+      "point": "23,020원 · 48% 할인 · 리뷰 4.9만+ · 로켓배송",
+      "url": "https://link.coupang.com/a/jg2fKE9LFY",
+      "price": 23020,
       "rocket": true,
       "category": "주방가전",
       "hidden": false
