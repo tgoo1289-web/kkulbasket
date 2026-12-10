@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "notice": "영상 속 번호를 눌러 바로 확인하세요!",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -59,6 +59,26 @@
       "price": 21990,
       "rocket": true,
       "category": "생활가전",
+      "hidden": false
+    },
+    {
+      "no": 6,
+      "name": "해피달링 720도 세면대 각도조절 워터탭 + 수전 교체 필터, 1개",
+      "point": "14,500원 · 27% 할인 · 리뷰 1만 3천+ · 로켓배송",
+      "url": "https://link.coupang.com/a/jlmWNHYbZd",
+      "price": 14500,
+      "rocket": true,
+      "category": "주방·욕실 수전",
+      "hidden": false
+    },
+    {
+      "no": 7,
+      "name": "씨밀렉스 실리콘 싱크대 물막이, 화이트, 1개",
+      "point": "15,900원 · 17% 할인 · 리뷰 1만 6천+ · 로켓배송",
+      "url": "https://link.coupang.com/a/jlnBOVJUzI",
+      "price": 15900,
+      "rocket": true,
+      "category": "주방",
       "hidden": false
     }
   ]
