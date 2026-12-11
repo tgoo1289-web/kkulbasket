@@ -1,0 +1,25 @@
+{
+  "channel": {
+    "name": "꿀바구니 펫",
+    "handle": "@kkulbasket_pet",
+    "url": "https://www.youtube.com/@kkulbasket_pet"
+  },
+  "page": {
+    "updated": "2026-12-11",
+    "notice": "프로필에서 보고 오신 번호(#1)를 바로 확인하세요 🐾",
+    "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
+  },
+  "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "items": [
+    {
+      "no": 1,
+      "name": "탐사 실속형 배변패드, 100개입 (60×45cm)",
+      "point": "13,590원 · 31% 할인 · 1매당 136원 · 평점 5.0 · 리뷰 194,449개 · 로켓배송",
+      "url": "https://link.coupang.com/a/josgHubmns",
+      "price": 13590,
+      "rocket": true,
+      "category": "반려동물",
+      "hidden": false
+    }
+  ]
+}
