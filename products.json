@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "notice": "영상 속 번호를 눌러 바로 확인하세요!",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -79,6 +79,16 @@
       "price": 15900,
       "rocket": true,
       "category": "주방",
+      "hidden": false
+    },
+    {
+      "no": 8,
+      "name": "코멧 접착식 욕실선반, 1개",
+      "point": "14,800원 · 24% 할인 · 리뷰 7,543개 · 로켓배송",
+      "url": "https://link.coupang.com/a/jlnk2CLheu",
+      "price": 14800,
+      "rocket": true,
+      "category": "욕실수납",
       "hidden": false
     }
   ]
