@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket_pet"
   },
   "page": {
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "notice": "프로필에서 보고 오신 번호(#1)를 바로 확인하세요 🐾",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -27,6 +27,26 @@
       "point": "7,680원 · 12% 할인 · 평점 4.5 · 리뷰 13,498개 · 로켓배송",
       "url": "https://link.coupang.com/a/joshcMLtyS",
       "price": 7680,
+      "rocket": true,
+      "category": "반려동물",
+      "hidden": false
+    },
+    {
+      "no": 3,
+      "name": "펫리서치 짜먹는 고양이 간식 츄, 참치+연어+닭고기, 15g, 90개",
+      "point": "12,690원 · 9% 할인 · 10g당 94원 · 평점 5.0 · 리뷰 17,311개 · 로켓배송",
+      "url": "https://link.coupang.com/a/jo3MTWZa2K",
+      "price": 12690,
+      "rocket": true,
+      "category": "반려동물",
+      "hidden": false
+    },
+    {
+      "no": 4,
+      "name": "블루펫 응고형 벤토나이트 고양이 모래, 10L, 3개, 무향 (총 30L)",
+      "point": "17,700원 · 22% 할인 · 100ml당 59원 · 평점 5.0 · 리뷰 11,323개 · 로켓배송",
+      "url": "https://link.coupang.com/a/jo3NFZVeSW",
+      "price": 17700,
       "rocket": true,
       "category": "반려동물",
       "hidden": false
