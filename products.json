@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "notice": "영상 속 번호를 눌러 바로 확인하세요!",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -109,6 +109,16 @@
       "price": 12990,
       "rocket": true,
       "category": "정리·수납",
+      "hidden": false
+    },
+    {
+      "no": 29,
+      "name": "FONOW 컴퓨터책상 대형 L자 코너형 게이밍책상 (왼쪽, 흰색)",
+      "point": "49,900원 · 평점 4.5 · 리뷰 1,270 · 로켓배송",
+      "url": "https://link.coupang.com/a/jptWGslKzA",
+      "price": 49900,
+      "rocket": true,
+      "category": "가구·데스크",
       "hidden": false
     }
   ]
