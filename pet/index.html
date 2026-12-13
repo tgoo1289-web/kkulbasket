@@ -37,35 +37,23 @@
   a{color:inherit}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 
-  /* 고정 상단: 대가성 문구 + 검색 */
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,251,243,.94);
-    -webkit-backdrop-filter:saturate(180%) blur(10px);
-    backdrop-filter:saturate(180%) blur(10px);
-    border-bottom:1px solid var(--line);
-    padding-top:env(safe-area-inset-top);
-  }
+  /* 고정 상단: 대가성 문구 */
   .disclosure{
+    position:sticky;top:0;z-index:20;
     background:#2B2216;
     color:#FFE7B0;
     font-size:11px;
     line-height:1.35;
     letter-spacing:-.1px;
     padding:7px 14px;
+    padding-top:calc(7px + env(safe-area-inset-top));
     text-align:center;
   }
   .searchbar{
     display:flex;align-items:center;gap:10px;
-    padding:10px 16px 10px;
-    max-width:720px;margin:0 auto;
+    padding:0 16px;
+    max-width:720px;margin:14px auto 0;
   }
-  .mini-brand{
-    display:flex;align-items:center;gap:5px;
-    font-weight:800;font-size:15px;letter-spacing:-.3px;
-    white-space:nowrap;color:var(--ink);
-  }
-  .mini-brand span{font-size:17px;line-height:1}
   .field{position:relative;flex:1;min-width:0}
   .field input{
     width:100%;
@@ -95,40 +83,44 @@
   .field .clear.on{display:block}
 
   /* 히어로 */
-  .hero{text-align:center;padding:26px 16px 4px}
-  .hero .logo{
-    font-size:44px;line-height:1;
-    display:inline-block;
-    filter:drop-shadow(0 4px 8px rgba(240,138,0,.25));
-  }
+  .hero{text-align:center;padding:20px 16px 0}
   .hero h1{
-    margin:8px 0 6px;
-    font-size:27px;letter-spacing:-.8px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:0;
+    font-size:27px;line-height:1.2;letter-spacing:-.8px;font-weight:900;
+  }
+  .hero h1 .logo{
+    font-size:26px;line-height:1;
+    display:inline-block;
+    transform:translateY(-1px);
+    filter:drop-shadow(0 3px 6px rgba(240,138,0,.28));
   }
   .hero p{
-    margin:0;color:var(--ink-soft);font-size:14px;letter-spacing:-.2px;
-  }
-  .hero .hint{
-    display:inline-block;margin-top:12px;
-    background:var(--honey-soft);color:#8A5A00;
-    font-size:12px;font-weight:700;
-    padding:6px 12px;border-radius:999px;
+    margin:7px 0 0;color:var(--ink-soft);font-size:13.5px;letter-spacing:-.2px;
   }
 
   /* 본점 이동 */
-  .store-switch{display:flex;justify-content:center;margin-top:14px;padding:0 16px}
-  .store-switch a{
-    display:inline-flex;align-items:center;gap:6px;
-    background:var(--honey-soft);color:#8A5A00;
-    border:1px solid var(--line);
-    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
-    text-decoration:none;padding:8px 14px;border-radius:999px;
-    max-width:100%;
+  .store-switch-wrap{max-width:720px;margin:14px auto 0;padding:0 16px}
+  .store-switch{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
+    transition:transform .12s, border-color .15s;
   }
-  .store-switch a:active{transform:scale(.98)}
+  .store-switch:active{transform:scale(.99)}
+  .store-switch .ci{
+    flex:none;width:38px;height:38px;border-radius:11px;
+    background:var(--honey-soft);color:var(--honey-deep);
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+  }
+  .store-switch .ct{flex:1;min-width:0}
+  .store-switch .ct b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .store-switch .ct small{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .store-switch .ca{flex:none;font-size:13px;font-weight:800;color:var(--honey-deep)}
 
   /* 계산기 진입 */
-  .calc-entry-wrap{max-width:720px;margin:16px auto 0;padding:0 16px}
+  .calc-entry-wrap{max-width:720px;margin:10px auto 0;padding:0 16px}
   .calc-entry{
     display:flex;align-items:center;gap:12px;
     padding:13px 14px;background:var(--card);
@@ -243,8 +235,9 @@
     .store-switch a{font-size:12px;padding:7px 11px;gap:5px}
   }
   @media (min-width:560px){
-    .hero{padding-top:34px}
+    .hero{padding-top:28px}
     .hero h1{font-size:31px}
+    .hero h1 .logo{font-size:29px}
     .cards{grid-template-columns:1fr 1fr}
     .disclosure{font-size:11.5px}
   }
@@ -253,43 +246,44 @@
       --cream:#171310;--card:#211B14;--ink:#F6EEE1;--ink-soft:#B7A791;
       --line:#33291D;--honey-soft:#3A2C10;
     }
-    .topbar{background:rgba(23,19,16,.94)}
     .field input{background:#211B14;color:var(--ink)}
     .field input::placeholder{color:#8B7B66}
     .cat{background:#2B2318;color:#C2AE90}
     .field .clear{background:#33291D;color:#C9B79B}
     .buy{color:#241C12}
-    .hero .hint{color:#FFD27A}
-    .store-switch a{color:#FFD27A}
+    .store-switch .ca{color:#FFD27A}
     .price .rocket{background:#12283F;color:#7FBBFF}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-  <div class="searchbar">
-    <div class="mini-brand" aria-hidden="true"><span>🍯</span>꿀바구니 펫</div>
-    <div class="field">
-      <span class="icon" aria-hidden="true">🔍</span>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
-             placeholder="번호·상품명 검색 (예: 7)"
-             aria-label="번호 또는 상품명으로 상품 검색">
-      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
-    </div>
+<div class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<header class="hero">
+  <h1><span class="logo" aria-hidden="true">🐾</span><span>꿀바구니 펫</span></h1>
+  <p>영상에 나온 #번호로 바로 찾으세요!</p>
+</header>
+
+<div class="searchbar">
+  <div class="field">
+    <span class="icon" aria-hidden="true">🔍</span>
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+           placeholder="번호·상품명 검색 (예: 7)"
+           aria-label="번호 또는 상품명으로 상품 검색">
+    <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
   </div>
 </div>
 
-<header class="hero">
-  <span class="logo" aria-hidden="true">🍯</span>
-  <h1>꿀바구니 펫</h1>
-  <p>영상에 나온 #번호로 바로 찾으세요!</p>
-  <span class="hint">영상 마지막 화면의 #번호와 같은 번호예요</span>
-</header>
-
-<div class="store-switch">
-  <a href="../">🍯 꿀바구니 본점 (생활·가전 꿀템)</a>
+<div class="store-switch-wrap">
+  <a class="store-switch" href="../">
+    <span class="ci" aria-hidden="true">🍯</span>
+    <span class="ct">
+      <b>꿀바구니 본점</b>
+      <small>생활·가전 꿀템 모아보기</small>
+    </span>
+    <span class="ca">열기 →</span>
+  </a>
 </div>
 
 <div class="calc-entry-wrap">

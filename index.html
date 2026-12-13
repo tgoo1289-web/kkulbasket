@@ -37,35 +37,23 @@
   a{color:inherit}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 
-  /* 고정 상단: 대가성 문구 + 검색 */
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,251,243,.94);
-    -webkit-backdrop-filter:saturate(180%) blur(10px);
-    backdrop-filter:saturate(180%) blur(10px);
-    border-bottom:1px solid var(--line);
-    padding-top:env(safe-area-inset-top);
-  }
+  /* 고정 상단: 대가성 문구 */
   .disclosure{
+    position:sticky;top:0;z-index:20;
     background:#2B2216;
     color:#FFE7B0;
     font-size:11px;
     line-height:1.35;
     letter-spacing:-.1px;
     padding:7px 14px;
+    padding-top:calc(7px + env(safe-area-inset-top));
     text-align:center;
   }
   .searchbar{
     display:flex;align-items:center;gap:10px;
-    padding:10px 16px 10px;
-    max-width:720px;margin:0 auto;
+    padding:0 16px;
+    max-width:720px;margin:14px auto 0;
   }
-  .mini-brand{
-    display:flex;align-items:center;gap:5px;
-    font-weight:800;font-size:15px;letter-spacing:-.3px;
-    white-space:nowrap;color:var(--ink);
-  }
-  .mini-brand span{font-size:17px;line-height:1}
   .field{position:relative;flex:1;min-width:0}
   .field input{
     width:100%;
@@ -95,24 +83,20 @@
   .field .clear.on{display:block}
 
   /* 히어로 */
-  .hero{text-align:center;padding:26px 16px 4px}
-  .hero .logo{
-    font-size:44px;line-height:1;
-    display:inline-block;
-    filter:drop-shadow(0 4px 8px rgba(240,138,0,.25));
-  }
+  .hero{text-align:center;padding:20px 16px 0}
   .hero h1{
-    margin:8px 0 6px;
-    font-size:27px;letter-spacing:-.8px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:0;
+    font-size:27px;line-height:1.2;letter-spacing:-.8px;font-weight:900;
+  }
+  .hero h1 .logo{
+    font-size:26px;line-height:1;
+    display:inline-block;
+    transform:translateY(-1px);
+    filter:drop-shadow(0 3px 6px rgba(240,138,0,.28));
   }
   .hero p{
-    margin:0;color:var(--ink-soft);font-size:14px;letter-spacing:-.2px;
-  }
-  .hero .hint{
-    display:inline-block;margin-top:12px;
-    background:var(--honey-soft);color:#8A5A00;
-    font-size:12px;font-weight:700;
-    padding:6px 12px;border-radius:999px;
+    margin:7px 0 0;color:var(--ink-soft);font-size:13.5px;letter-spacing:-.2px;
   }
 
   /* 펫 채널 이동 */
@@ -154,7 +138,7 @@
     box-shadow:var(--shadow);
     padding:14px 14px 12px;
     display:flex;flex-direction:column;gap:6px;
-    scroll-margin-top:130px;
+    scroll-margin-top:56px;
   }
   .card:target{border-color:var(--honey);box-shadow:0 0 0 3px rgba(255,176,32,.2)}
   .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -229,8 +213,9 @@
     .price .rocket{margin-left:4px}
   }
   @media (min-width:560px){
-    .hero{padding-top:34px}
+    .hero{padding-top:28px}
     .hero h1{font-size:31px}
+    .hero h1 .logo{font-size:29px}
     .cards{grid-template-columns:1fr 1fr}
     .disclosure{font-size:11.5px}
   }
@@ -239,39 +224,33 @@
       --cream:#171310;--card:#211B14;--ink:#F6EEE1;--ink-soft:#B7A791;
       --line:#33291D;--honey-soft:#3A2C10;
     }
-    .topbar{background:rgba(23,19,16,.94)}
     .field input{background:#211B14;color:var(--ink)}
     .field input::placeholder{color:#8B7B66}
     .cat{background:#2B2318;color:#C2AE90}
     .field .clear{background:#33291D;color:#C9B79B}
     .buy{color:#241C12}
-    .hero .hint{color:#FFD27A}
     .price .rocket{background:#12283F;color:#7FBBFF}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-  <div class="searchbar">
-    <div class="mini-brand" aria-hidden="true"><span>🍯</span>꿀바구니</div>
-    <div class="field">
-      <span class="icon" aria-hidden="true">🔍</span>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
-             placeholder="번호·상품명 검색 (예: 7)"
-             aria-label="번호 또는 상품명으로 상품 검색">
-      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
-    </div>
-  </div>
-</div>
+<div class="disclosure" role="note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 
 <header class="hero">
-  <span class="logo" aria-hidden="true">🍯</span>
-  <h1>꿀바구니</h1>
+  <h1><span class="logo" aria-hidden="true">🍯</span><span>꿀바구니</span></h1>
   <p>영상에 나온 #번호로 바로 찾으세요!</p>
-  <span class="hint">영상 마지막 화면의 #번호와 같은 번호예요</span>
 </header>
+
+<div class="searchbar">
+  <div class="field">
+    <span class="icon" aria-hidden="true">🔍</span>
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+           placeholder="번호·상품명 검색 (예: 7)"
+           aria-label="번호 또는 상품명으로 상품 검색">
+    <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
+  </div>
+</div>
 
 <div class="pet-entry-wrap">
   <a class="pet-entry" href="pet/">
