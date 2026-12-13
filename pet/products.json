@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket_pet"
   },
   "page": {
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "notice": "프로필에서 보고 오신 번호(#1)를 바로 확인하세요 🐾",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -47,6 +47,16 @@
       "point": "17,700원 · 22% 할인 · 100ml당 59원 · 평점 5.0 · 리뷰 11,323개 · 로켓배송",
       "url": "https://link.coupang.com/a/jo3NFZVeSW",
       "price": 17700,
+      "rocket": true,
+      "category": "반려동물",
+      "hidden": false
+    },
+    {
+      "no": 6,
+      "name": "버박 CET 치약 닭고기맛, 70g, 1개",
+      "point": "18,000원 · 평점 4.7 · 리뷰 22,937개 · 로켓배송",
+      "url": "https://link.coupang.com/a/joMkbCblBY",
+      "price": 18000,
       "rocket": true,
       "category": "반려동물",
       "hidden": false
