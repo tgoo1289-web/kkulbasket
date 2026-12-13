@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반려동물 사료량 계산기 | 꿀바구니 펫</title>
+<meta name="description" content="체중과 상태만 넣으면 하루 사료량을 계산합니다. 꿀바구니 펫 추천 사료·간식과 함께 보세요.">
+<style>
+:root{--bg:#fffaf0;--card:#ffffff;--ink:#33261a;--ink2:#7a6753;--line:#f0e2cc;--accent:#d98a1f;--accent2:#b96f10;--soft:#fdf0d8;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700;font-size:14px;text-decoration:none;padding:8px 0}
+h1{margin:6px 0 6px;font-size:clamp(22px,6vw,30px);letter-spacing:-.03em;line-height:1.3}
+.sub{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 16px;box-shadow:0 2px 10px rgba(120,80,20,.06)}
+.card h2{margin:0 0 14px;font-size:15px}
+.field{margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:0 0 6px}
+.input-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}
+.input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(217,138,31,.15)}
+.input-wrap input,.input-wrap select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:600;padding:12px 0;text-align:right;color:var(--ink)}
+.input-wrap input:focus,.input-wrap select:focus{outline:none}
+.suffix{font-size:12.5px;color:var(--ink2);flex:none}
+.hint{margin:5px 0 0;font-size:11.5px;color:var(--ink2)}
+.hero{text-align:center;padding:8px 0 4px}
+.hero-k{margin:0;font-size:13px;font-weight:700;color:var(--ink2)}
+.hero-v{margin:2px 0;font-size:clamp(36px,10vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.hero-v span{font-size:18px;font-weight:700;color:var(--ink2)}
+.hero-meta{margin:0;font-size:13.5px;color:var(--ink2)}
+.warn{background:#fff3e0;border:1px solid #f2d3a0;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:12px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left}
+th{white-space:nowrap;word-break:keep-all}
+td{text-align:right;font-weight:700;white-space:nowrap;word-break:keep-all}
+#r-factor{white-space:normal}
+@media (max-width:359px){table{font-size:13px}.card{padding:16px}}
+tr:last-child th,tr:last-child td{border-bottom:0}
+details{margin:0 0 8px}
+summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}
+details ul{margin:4px 0 10px;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.formula{white-space:pre-line;background:var(--soft);border-radius:12px;padding:14px;font-size:13px;margin:6px 0 10px}
+.cta{display:block;text-align:center;background:#FFB020;color:#3A2600;font-weight:800;font-size:16px;text-decoration:none;border-radius:14px;padding:16px;margin:4px 0 10px}
+.cta-sub{text-align:center;margin:0;font-size:13px;color:var(--ink2)}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1712;--card:#2a211a;--ink:#f5ead9;--ink2:#c9b299;--line:#4a3826;--soft:#3a2c1e;--accent2:#ffb020}.warn{background:#3a2c14;border-color:#6b4d1f;color:var(--ink)}}
+.foot{text-align:center;font-size:12px;color:var(--ink2);margin:22px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 꿀바구니 펫으로 돌아가기</a>
+  <h1>우리 아이 하루 사료량,<br>얼마나 줘야 할까요?</h1>
+  <p class="sub">체중과 상태만 넣으면 하루 필요 열량과 사료량을 바로 계산합니다. 입력값은 저장·전송되지 않습니다.</p>
+
+  <section class="card" aria-labelledby="f-head">
+    <h2 id="f-head">아이 정보 입력</h2>
+    <div class="field">
+      <label for="species">종류</label>
+      <div class="input-wrap"><select id="species"><option value="dog">강아지</option><option value="cat">고양이</option></select></div>
+    </div>
+    <div class="field">
+      <label for="status">상태</label>
+      <div class="input-wrap"><select id="status">
+        <option value="neutered">중성화 · 보통 활동</option>
+        <option value="intact">중성화 안 함 · 보통 활동</option>
+        <option value="inactive">활동량 적음 · 비만 경향</option>
+        <option value="weightloss">체중 감량 중</option>
+        <option value="active">활동량 많음</option>
+        <option value="growth">성장기 (어린 개체)</option>
+      </select></div>
+      <p class="hint">종류·상태를 고르면 활동·상태 계수가 자동으로 적용됩니다.</p>
+    </div>
+    <div class="field">
+      <label for="kg">체중</label>
+      <div class="input-wrap"><input id="kg" type="number" step="0.1" min="0.1" value="5" inputmode="decimal"><span class="suffix">kg</span></div>
+    </div>
+    <div class="field">
+      <label for="factor">활동·상태 계수 (직접 수정 가능)</label>
+      <div class="input-wrap"><input id="factor" type="number" step="0.1" min="0.1" value="1.6" inputmode="decimal"></div>
+    </div>
+    <div class="field">
+      <label for="kcal">사료 열량 (포장지 표기 확인)</label>
+      <div class="input-wrap"><input id="kcal" type="number" min="1" value="350" inputmode="numeric"><span class="suffix">kcal/100g</span></div>
+      <p class="hint">사료 포장지의 대사 에너지(ME) 표기를 100g 기준으로 넣어 주세요.</p>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="meals">하루 급여 횟수</label>
+      <div class="input-wrap"><input id="meals" type="number" step="1" min="1" value="2" inputmode="numeric"><span class="suffix">회</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="r-head" aria-live="polite">
+    <h2 id="r-head">계산 결과</h2>
+    <div class="hero">
+      <p class="hero-k">하루 사료량</p>
+      <p class="hero-v" id="grams">−</p>
+      <p class="hero-meta" id="per-meal"></p>
+    </div>
+    <div class="warn" id="warn" hidden></div>
+    <table>
+      <tbody>
+        <tr><th scope="row">적용 계수</th><td id="r-factor">−</td></tr>
+        <tr><th scope="row">기초대사량 (RER)</th><td id="r-rer">−</td></tr>
+        <tr><th scope="row">하루 필요 열량 (DER)</th><td id="r-der">−</td></tr>
+        <tr><th scope="row">하루 사료량</th><td id="r-grams">−</td></tr>
+        <tr><th scope="row">1회 급여량</th><td id="r-meal">−</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="n-head">
+    <h2 id="n-head">계산 기준</h2>
+    <details>
+      <summary>계산 기준과 한계 보기</summary>
+      <ul>
+        <li><b>기초대사량(RER)</b> = 70 × 체중(kg)<sup>0.75</sup> kcal/일 입니다.</li>
+        <li><b>하루 필요 열량(DER)</b> = RER × 활동·상태 계수. 계수는 아래 기준표에서 종류×상태로 자동 적용되며, 직접 수정할 수 있습니다.</li>
+        <li><b>하루 사료량</b> = DER ÷ (사료 열량 kcal/100g ÷ 100) 입니다. 간식을 주는 날은 간식 열량만큼 사료를 줄여 주세요.</li>
+        <li>나이·건강 상태·임신·수유 여부에 따라 필요량이 달라질 수 있습니다. 체중 변화가 크거나 질환이 있으면 수의사와 상담하세요.</li>
+        <li>이 계산기는 참고용입니다. 포장지의 급여 가이드와 아이의 체형(BCS)을 함께 확인하세요.</li>
+      </ul>
+      <table>
+        <thead><tr><th scope="col">상태</th><th scope="col" style="text-align:right">강아지</th><th scope="col" style="text-align:right">고양이</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">중성화 · 보통 활동</th><td>1.6</td><td>1.2</td></tr>
+          <tr><th scope="row">중성화 안 함 · 보통 활동</th><td>1.8</td><td>1.4</td></tr>
+          <tr><th scope="row">활동량 적음 · 비만 경향</th><td>1.3</td><td>1.0</td></tr>
+          <tr><th scope="row">체중 감량 중</th><td>1.0</td><td>0.8</td></tr>
+          <tr><th scope="row">활동량 많음</th><td>2.0</td><td>1.6</td></tr>
+          <tr><th scope="row">성장기 (어린 개체)</th><td>2.0</td><td>2.5</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details>
+      <summary>계산식 보기</summary>
+      <p class="formula">RER = 70 × 체중(kg)^0.75
+DER = RER × 활동·상태 계수
+하루 사료량(g) = DER ÷ (사료 열량(kcal/100g) ÷ 100)
+1회 급여량(g) = 하루 사료량 ÷ 하루 급여 횟수</p>
+    </details>
+  </section>
+
+  <a class="cta" href="./">꿀바구니 펫 추천 사료·간식 보기 →</a>
+  <p class="cta-sub">계산한 양에 맞는 사료와 간식을 목록에서 골라 보세요.</p>
+  <p class="cta-sub">추천 목록의 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 수수료를 받을 수 있습니다.</p>
+  <p class="foot">꿀바구니 펫 · 참고용 계산기 · 입력값은 전송되지 않습니다</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var FACTORS = {
+    dog:{neutered:1.6,intact:1.8,inactive:1.3,weightloss:1.0,active:2.0,growth:2.0},
+    cat:{neutered:1.2,intact:1.4,inactive:1.0,weightloss:0.8,active:1.6,growth:2.5}
+  };
+  function applyFactor(){ $("factor").value = FACTORS[$("species").value][$("status").value]; }
+  function calc(){
+    var kg = Number($("kg").value), kcal = Number($("kcal").value);
+    var factor = Number($("factor").value), meals = Number($("meals").value);
+    var warn = "";
+    if (!(kg > 0) || !(kcal > 0) || !(factor > 0)) warn = "체중·사료 열량·계수는 0보다 크게 입력해 주세요.";
+    else if (!Number.isInteger(meals) || meals < 1) warn = "하루 급여 횟수는 1 이상의 정수로 입력해 주세요.";
+    var w = $("warn");
+    w.hidden = !warn; w.textContent = warn;
+    if (warn){
+      $("grams").textContent = "−"; $("per-meal").textContent = "";
+      ["r-factor","r-rer","r-der","r-grams","r-meal"].forEach(function(id){ $(id).textContent = "−"; });
+      return;
+    }
+    var rer = 70 * Math.pow(kg, 0.75), der = rer * factor, grams = der / (kcal / 100);
+    $("grams").innerHTML = Math.round(grams) + "<span>g / 하루</span>";
+    $("per-meal").textContent = "하루 " + meals + "회 · 1회 " + Math.round(grams / meals) + "g씩 나눠 주세요";
+    $("r-factor").textContent = factor + " (" + $("species").selectedOptions[0].text + " · " + $("status").selectedOptions[0].text + ")";
+    $("r-rer").textContent = Math.round(rer) + " kcal/일";
+    $("r-der").textContent = Math.round(der) + " kcal/일";
+    $("r-grams").textContent = Math.round(grams) + "g";
+    $("r-meal").textContent = Math.round(grams / meals) + "g";
+  }
+  $("species").addEventListener("change", function(){ applyFactor(); calc(); });
+  $("status").addEventListener("change", function(){ applyFactor(); calc(); });
+  ["kg","factor","kcal","meals"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  applyFactor(); calc();
+})();
+</script>
+</body>
+</html>

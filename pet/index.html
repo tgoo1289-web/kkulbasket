@@ -115,6 +115,26 @@
     padding:6px 12px;border-radius:999px;
   }
 
+  /* 계산기 진입 */
+  .calc-entry-wrap{max-width:720px;margin:16px auto 0;padding:0 16px}
+  .calc-entry{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
+    transition:transform .12s, border-color .15s;
+  }
+  .calc-entry:active{transform:scale(.99)}
+  .calc-entry .ci{
+    flex:none;width:38px;height:38px;border-radius:11px;
+    background:var(--honey-soft);color:var(--honey-deep);
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+  }
+  .calc-entry .ct{flex:1;min-width:0}
+  .calc-entry .ct b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .calc-entry .ct small{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .calc-entry .ca{flex:none;font-size:13px;font-weight:800;color:var(--honey-deep)}
+
   /* 목록 */
   main{padding:18px 0 8px}
   .meta{
@@ -247,6 +267,17 @@
   <p>영상에 나온 #번호로 바로 찾으세요!</p>
   <span class="hint">영상 마지막 화면의 #번호와 같은 번호예요</span>
 </header>
+
+<div class="calc-entry-wrap">
+  <a class="calc-entry" href="calc.html">
+    <span class="ci" aria-hidden="true">🐾</span>
+    <span class="ct">
+      <b>반려동물 사료량 계산기</b>
+      <small>몸무게만 넣으면 하루 사료량과 칼로리를 계산해요</small>
+    </span>
+    <span class="ca">열기 →</span>
+  </a>
+</div>
 
 <main>
   <div class="meta">
