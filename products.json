@@ -5,7 +5,7 @@
     "url": "https://www.youtube.com/@kkulbasket"
   },
   "page": {
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "notice": "영상 속 번호를 눌러 바로 확인하세요!",
     "noticeSub": "영상에 나온 #번호를 검색창에 입력하면 바로 찾을 수 있어요."
   },
@@ -107,6 +107,16 @@
       "point": "12,990원 · 34% 할인 · 리뷰 5만+ · 로켓배송",
       "url": "https://link.coupang.com/a/jlnhDp36Ie",
       "price": 12990,
+      "rocket": true,
+      "category": "정리·수납",
+      "hidden": false
+    },
+    {
+      "no": 14,
+      "name": "코멧 국내생산 모던 슬림서랍장 (화이트, 5단, 가로 310mm)",
+      "point": "20,970원 · 53% 할인 · 평점 4.5 · 상품평 25,292 · 로켓배송",
+      "url": "https://link.coupang.com/a/jlnzXxydWe",
+      "price": 20970,
       "rocket": true,
       "category": "정리·수납",
       "hidden": false
