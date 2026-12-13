@@ -236,6 +236,12 @@
   }
   footer a{font-weight:700;color:#6B5220;text-decoration:none;border-bottom:1px solid #E0CFAE}
 
+  /* 360px 미만: 긴 버튼 문구가 카드 폭을 밀어내지 않도록 두 줄 허용 */
+  @media (max-width:359px){
+    .buy{white-space:normal;text-align:center;line-height:1.25;padding:9px 10px;font-size:13px}
+    .price .rocket{margin-left:4px}
+    .store-switch a{font-size:12px;padding:7px 11px;gap:5px}
+  }
   @media (min-width:560px){
     .hero{padding-top:34px}
     .hero h1{font-size:31px}
