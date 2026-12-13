@@ -9,7 +9,7 @@
 <meta property="og:title" content="꿀바구니 펫 · 영상에 나온 번호로 바로 찾기">
 <meta property="og:description" content="영상에 나온 #번호로 바로 찾으세요!">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tgoo1289-web.github.io/kkulbasket/pet/">
+<meta property="og:url" content="https://kkulbasket.pages.dev/pet/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍯</text></svg>">
 <style>
   :root{
@@ -114,6 +114,18 @@
     font-size:12px;font-weight:700;
     padding:6px 12px;border-radius:999px;
   }
+
+  /* 본점 이동 */
+  .store-switch{display:flex;justify-content:center;margin-top:14px;padding:0 16px}
+  .store-switch a{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--honey-soft);color:#8A5A00;
+    border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    text-decoration:none;padding:8px 14px;border-radius:999px;
+    max-width:100%;
+  }
+  .store-switch a:active{transform:scale(.98)}
 
   /* 계산기 진입 */
   .calc-entry-wrap{max-width:720px;margin:16px auto 0;padding:0 16px}
@@ -242,6 +254,7 @@
     .field .clear{background:#33291D;color:#C9B79B}
     .buy{color:#241C12}
     .hero .hint{color:#FFD27A}
+    .store-switch a{color:#FFD27A}
     .price .rocket{background:#12283F;color:#7FBBFF}
   }
 </style>
@@ -268,6 +281,10 @@
   <p>영상에 나온 #번호로 바로 찾으세요!</p>
   <span class="hint">영상 마지막 화면의 #번호와 같은 번호예요</span>
 </header>
+
+<div class="store-switch">
+  <a href="../">🍯 꿀바구니 본점 (생활·가전 꿀템)</a>
+</div>
 
 <div class="calc-entry-wrap">
   <a class="calc-entry" href="calc.html">
