@@ -200,6 +200,36 @@
       "rocket": true,
       "category": "주방가전",
       "hidden": false
+    },
+    {
+      "no": 34,
+      "name": "일상쏙 실리콘 조리도구 5종 세트",
+      "point": "9,780원 · 정가 19,900원 · 평점 4.7 · 리뷰 322개",
+      "url": "https://link.coupang.com/a/jyKYaZHajQ",
+      "price": 9780,
+      "rocket": false,
+      "category": "주방 (조리도구)",
+      "hidden": false
+    },
+    {
+      "no": 35,
+      "name": "올리프 멀티 리프트업 접이식 소파 테이블",
+      "point": "224,020원 · 55% 할인 · 리뷰 21개 · 배송비 80,000원 별도",
+      "url": "https://link.coupang.com/a/jyKYFyHeGz",
+      "price": 224020,
+      "rocket": false,
+      "category": "가구·테이블",
+      "hidden": false
+    },
+    {
+      "no": 36,
+      "name": "코시나 무타공 문걸이 수건선반 1단, 블랙",
+      "point": "15,300원 · 26% 할인 · 평점 4.5 · 리뷰 279개 · 로켓배송",
+      "url": "https://link.coupang.com/a/jyK1an0oMK",
+      "price": 15300,
+      "rocket": true,
+      "category": "욕실 수납",
+      "hidden": false
     }
   ]
 }
