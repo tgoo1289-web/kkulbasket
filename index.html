@@ -383,6 +383,34 @@
     return li;
   }
 
+  function reviewCount(point) {
+    var m = String(point == null ? "" : point).match(/(?:리뷰|상품평)\s*([0-9][0-9.,]*)\s*(만|천)?(?:\s*([0-9][0-9.,]*)\s*천)?/);
+    if (!m) return -1;
+    var n = parseFloat(m[1].replace(/,/g, ""));
+    if (!isFinite(n)) return -1;
+    if (m[2] === "만") {
+      n *= 10000;
+      if (m[3]) n += parseFloat(m[3].replace(/,/g, "")) * 1000;
+    } else if (m[2] === "천") {
+      n *= 1000;
+    }
+    return n;
+  }
+
+  function discountRate(point) {
+    var m = String(point == null ? "" : point).match(/([0-9]+(?:\.[0-9]+)?)\s*%\s*할인/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  /* 인기순: 리뷰 수 내림차순 → 할인율 내림차순 → 번호 내림차순 */
+  function byPopularity(a, b) {
+    var r = reviewCount(b.point) - reviewCount(a.point);
+    if (r) return r;
+    var d = discountRate(b.point) - discountRate(a.point);
+    if (d) return d;
+    return Number(b.no) - Number(a.no);
+  }
+
   function render() {
     var q = normalize(state.query);
     $clear.classList.toggle("on", state.query.length > 0);
@@ -390,7 +418,7 @@
     var items = state.items
       .filter(function (it) { return !it.hidden; })
       .slice()
-      .sort(function (a, b) { return Number(a.no) - Number(b.no); });
+      .sort(byPopularity);
 
     if (!items.length) {
       $cards.innerHTML = "";
