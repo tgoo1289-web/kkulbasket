@@ -340,6 +340,26 @@
       "rocket": false,
       "category": "가구·테이블",
       "hidden": false
+    },
+    {
+      "no": 48,
+      "name": "코멧 국내생산 사계절 우레탄 문풍지 3M, 5개",
+      "point": "5,890원 · 10% 할인 · 정가 6,600원 · 로켓배송",
+      "url": "https://link.coupang.com/a/jIi7Vjd8Ka",
+      "price": 5890,
+      "rocket": true,
+      "category": "생활용품 / 겨울 방한",
+      "hidden": false
+    },
+    {
+      "no": 49,
+      "name": "애니클리어 미니 조약돌 손난로 보조배터리 5000mAh + 전용파우치, iGPB-HOT3, 코발트블루",
+      "point": "15,840원 · 38% 할인 · 정가 25,900원",
+      "url": "https://link.coupang.com/a/jIjfd48cqy",
+      "price": 15840,
+      "rocket": false,
+      "category": "생활가전 / 겨울 계절용품",
+      "hidden": false
     }
   ]
 }
